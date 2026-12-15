@@ -213,13 +213,21 @@ export const PROJECTS = [
   },
 ];
 
+// Only link repositories confirmed to be public. Keep demos independent.
+const publicRepos = new Set([
+  "Hephaestus", "repo-janitor", "figma-to-code", "JobSearchTool", "custom-readme",
+  "ARGUS", "cyber-sec", "convex-inbox", "portfolioV5",
+]);
+
+export const hasPublicRepo = (repo: string) => publicRepos.has(repo);
+
 export const projectFiles: FileNode[] = PROJECTS.map((p) => ({
   id: p.id, name: p.id.split("/").pop()!, language: p.language,
   blocks: [
     { t: "h1", text: p.title }, { t: "p", text: p.summary },
     { t: "ul", items: p.points }, { t: "tech", items: p.tech },
     { t: "links", items: [
-      { label: "GitHub", href: `https://github.com/YpCIIIaK/${p.repo}` },
+      ...(hasPublicRepo(p.repo) ? [{ label: "GitHub", href: `https://github.com/YpCIIIaK/${p.repo}` }] : []),
       ...("demo" in p && p.demo ? [{ label: text("Открыть проект", "Open project"), href: p.demo }] : []),
     ] },
   ],

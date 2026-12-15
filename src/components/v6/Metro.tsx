@@ -3,7 +3,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useMotionValueEvent, useScroll, useSpring, useTransform } from "framer-motion";
 import { ArrowDown, ChevronLeft, ChevronRight, FileText, FolderGit2, Map as MapIcon, Maximize2, MonitorPlay, Send, Volume2, VolumeX } from "lucide-react";
-import { AVAILABILITY, EXPERIENCE, PROJECTS, SUMMARY } from "@/lib/profile";
+import { AVAILABILITY, EXPERIENCE, hasPublicRepo, PROJECTS, SUMMARY } from "@/lib/profile";
 import { track } from "@/lib/track";
 import { setDesign } from "@/lib/design";
 import { Chip, useL } from "./ui";
@@ -447,14 +447,14 @@ function StationPanel({ index, onGo, onOpen }: { index: number; onGo: (i: number
                       {l("Открыть версию VS Code", "Open the VS Code version")}
                     </button>
                   ) : (
-                    <a
+                    hasPublicRepo(p.repo) && (<a
                       href={`https://github.com/YpCIIIaK/${p.repo}`}
                       target="_blank"
                       rel="noreferrer"
                       className="flex items-center gap-1.5 rounded-full border border-[var(--line)] px-4 py-2 text-[13px] hover:bg-[var(--card-hover)]"
                     >
                       <FolderGit2 size={14} /> GitHub
-                    </a>
+                    </a>)
                   )}
                 </div>
               </>

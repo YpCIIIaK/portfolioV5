@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { ExternalLink, FolderGit2, MonitorPlay, X } from "lucide-react";
-import { PROJECTS } from "@/lib/profile";
+import { hasPublicRepo, PROJECTS } from "@/lib/profile";
 import { track } from "@/lib/track";
 import { setDesign } from "@/lib/design";
 import { Chip, useL } from "./ui";
@@ -146,14 +146,14 @@ export function ProjectModal({ p, onClose }: { p: Project; onClose: () => void }
         )}
 
         <div className="flex shrink-0 flex-wrap gap-2 border-t border-[var(--line)] px-6 py-4">
-          <a
+          {hasPublicRepo(p.repo) && (<a
             href={`https://github.com/YpCIIIaK/${p.repo}`}
             target="_blank"
             rel="noreferrer"
             className="flex items-center gap-2 rounded-full border border-[var(--line)] bg-[var(--card)] px-4 py-2 text-[13.5px] hover:bg-[var(--card-hover)]"
           >
             <FolderGit2 size={15} /> GitHub
-          </a>
+          </a>)}
           {isSelf ? (
             <button
               onClick={() => setDesign("ide")}

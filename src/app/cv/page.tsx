@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PrintButton } from "./PrintButton";
-import { ROLE, SUMMARY, AVAILABILITY, LANGUAGES, CONTACTS, EDUCATION, AI_USAGE, EXPERIENCE, PROJECTS } from "@/lib/profile";
+import { hasPublicRepo, ROLE, SUMMARY, AVAILABILITY, LANGUAGES, CONTACTS, EDUCATION, AI_USAGE, EXPERIENCE, PROJECTS } from "@/lib/profile";
 
 import { featured } from "./projects";
 
@@ -67,7 +67,11 @@ export default function CvPage() {
       <Section title="Избранные проекты">
         {featured.map((project) => (
           <article key={project.repo} className="cv-entry mb-5">
-            <h3 className="font-semibold"><a href={`https://github.com/YpCIIIaK/${project.repo}`}>{project.title}</a></h3>
+            <h3 className="font-semibold">
+              {hasPublicRepo(project.repo) ? (
+                <a href={`https://github.com/YpCIIIaK/${project.repo}`}>{project.title}</a>
+              ) : project.title}
+            </h3>
             <p className="text-sm text-neutral-600">{project.tech}</p>
             <p className="mt-2">{project.points[0]}</p>
             <ul className="mt-2 list-disc pl-5">{project.points.slice(1).map((point) => <li key={point}>{point}</li>)}</ul>
