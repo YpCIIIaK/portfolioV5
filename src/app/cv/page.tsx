@@ -45,9 +45,7 @@ export default function CvPage() {
 
       <Section title="Кратко">
         <p>
-          Фронтенд, выросший в фуллстек: 2+ года в пет-проектах, двух стартапах и коммерческой разработке.
-          Делаю интерфейсы со сложным UX (command palette, realtime, стриминг) и бэкенд, который кормит их данными:
-          Go-агенты, WebSocket-слои, интеграция LLM (OpenRouter / Claude API, RAG, мультиагентные системы).
+          Больше двух лет разрабатываю сайты и Telegram-ботов. Ищу команду в Астане или на удалёнке для работы над интерфейсами и API.
         </p>
       </Section>
 
@@ -62,6 +60,15 @@ export default function CvPage() {
       </Section>
 
       <Section title="Опыт">
+        <Job
+          title="Корпоративные сайты и Telegram-боты"
+          meta="Текущая работа · JavaScript, PHP, WordPress, Python"
+          points={[
+            "Разрабатываю адаптивные каталоги, фильтры и формы. Подключаю интерфейсы к API и обрабатываю ошибки запросов.",
+            "Дорабатываю темы WordPress и пишу на PHP обработчики REST API для связи с внешними сервисами.",
+            "Разрабатываю Telegram-ботов на Python и aiogram с выбором языка, приёмом заявок и выгрузкой данных в Google Sheets.",
+          ]}
+        />
         <Job
           title="Vortan — крипто-инструменты и торговые боты"
           meta="Стартап, core-команда · 4+ мес · frontend / fullstack lead"
@@ -102,10 +109,10 @@ export default function CvPage() {
 
       <Section title="Ключевые проекты">
         <ul className="list-disc pl-5">
-          <li><b>Repo Anti-Rot</b> — монитор деградации репозитория: 16+ сканеров, грейд A–F; CLI + GitHub Action + дашборд; ~237 unit-тестов.</li>
+          <li><b><a href="https://repo-janitor.app/">Repo Janitor</a></b> — анализ качества кода, отчёты в CLI, GitHub Actions и веб-интерфейсе.</li>
           <li><b>Hephaestus (Multi-Agent Arena)</b> — DAG-пайплайны LLM-агентов, RAG на BM25, OpenRouter + Ollama, Telegram-бот.</li>
-          <li><b>WiFi Analyzer</b> — privacy-first Go-агент + React-дашборд: анализ Wi-Fi-окружения, fan-out снапшотов N клиентам, детекторы evil-twin.</li>
-          <li><b>PC Health Monitor</b> — realtime-монитор ПК: мгновенный CPU% как дельта cumulative-time, кольцевой буфер ~24ч.</li>
+          <li><b>API Map</b> — расширение Chrome и Edge для анализа запросов и изменений структуры ответов API.</li>
+          <li><b>Figma to Code</b> — экспорт компонентов в React, Vue 3 и HTML с переносом дизайн-токенов.</li>
           <li><b>Это портфолио</b> — Next.js 16 «VSCode»: свой GitHub OAuth (HMAC-cookie), Supabase, IMAP-почта, AI-ассистент.</li>
         </ul>
       </Section>

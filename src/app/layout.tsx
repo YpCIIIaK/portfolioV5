@@ -14,7 +14,7 @@ const geistMono = Geist_Mono({
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
 const DESC =
-  "Портфолио Владимира в виде VSCode: фронтенд, выросший в фуллстек. React, TypeScript, Next.js, Go, Node.js, AI.";
+  "Я Владимир, Frontend / Fullstack-разработчик из Астаны. Больше двух лет создаю сайты и Telegram-ботов. Сейчас разрабатываю корпоративные сайты и интеграции с API. В личных проектах делаю инструменты для разработчиков.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

@@ -5,7 +5,7 @@ import { Play, ShieldAlert, ShieldCheck, Loader2, RotateCcw } from "lucide-react
 import { useTr } from "@/lib/i18n";
 
 /**
- * Interactive demo of the Repo Anti-Rot engine. Runs entirely client-side on
+ * Interactive demo of the Repo Janitor engine. Runs entirely client-side on
  * deterministic mock fixtures, but mirrors the real output contract:
  * a registry of scanners → weighted Findings → a 0–100 score and an A–F grade.
  */
@@ -163,7 +163,7 @@ export function RepoAntiRotSandbox() {
           <span className="h-3 w-3 rounded-full bg-[#ffbd2e]" />
           <span className="h-3 w-3 rounded-full bg-[#27c93f]" />
         </span>
-        <span className="font-mono text-[12px] text-vsc-muted">repo-anti-rot — {tr("живое демо")}</span>
+        <span className="font-mono text-[12px] text-vsc-muted">Repo Janitor — {tr("живое демо")}</span>
       </div>
 
       <div className="p-4">

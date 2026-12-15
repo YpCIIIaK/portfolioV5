@@ -6,6 +6,12 @@ export const GITHUB = "https://github.com/YpCIIIaK";
 /*  FILE CONTENT                                                       */
 /* ------------------------------------------------------------------ */
 
+const currentWorkPoints = [
+  "Разрабатываю адаптивные каталоги, фильтры и формы. Подключаю интерфейсы к API и обрабатываю ошибки запросов.",
+  "Дорабатываю темы WordPress и пишу на PHP обработчики REST API для связи с внешними сервисами.",
+  "Разрабатываю Telegram-ботов на Python и aiogram с выбором языка, приёмом заявок и выгрузкой данных в Google Sheets.",
+];
+
 const readme: FileNode = {
   id: "README.md",
   name: "README.md",
@@ -14,9 +20,11 @@ const readme: FileNode = {
     { t: "h1", text: "👋 Vladimir — Fullstack Developer" },
     {
       t: "p",
-      text: "Фронтенд, выросший в фуллстек. Делаю интерфейсы, которые не бесят, и бэкенд, который их кормит данными в реальном времени. 2+ года в пет-проектах, двух стартапах и коммерческой разработке.",
+      text: "Я Владимир, Frontend / Fullstack-разработчик из Астаны. Больше двух лет создаю сайты и Telegram-ботов. Сейчас разрабатываю корпоративные сайты и интеграции с API. В личных проектах делаю инструменты для разработчиков.",
     },
-    { t: "callout", text: "Совет: это VSCode. Открывай файлы слева, жми ⌘K / Ctrl+K для палитры команд, и попробуй терминал внизу — он живой." },
+    { t: "links", items: [{ label: "CV / PDF", href: "/cv" }, { label: "Email", href: "mailto:bigboyvova01@gmail.com" }] },
+    { t: "h2", text: "Корпоративные сайты и Telegram-боты" },
+    { t: "ul", items: currentWorkPoints },
     { t: "h2", text: "Чем занимаюсь" },
     {
       t: "ul",
@@ -33,8 +41,8 @@ const readme: FileNode = {
       t: "links",
       items: [
         { label: "GitHub", href: GITHUB },
-        { label: "repo-anti-rot", href: GITHUB + "/repo-janitor" },
-        { label: "wifi-analyzer", href: GITHUB + "/wifi-analyse-full" },
+        { label: "Repo Janitor", href: GITHUB + "/repo-janitor" },
+        { label: "Hephaestus", href: GITHUB + "/Hephaestus" },
       ],
     },
   ],
@@ -77,7 +85,7 @@ const resume: FileNode = {
   language: "Markdown",
   blocks: [
     { t: "h1", text: "📄 Резюме" },
-    { t: "p", text: "Владимир — Fullstack Developer (React / TypeScript / Next.js / Go / AI). Астана, открыт к удалёнке и любому формату сотрудничества." },
+    { t: "p", text: "Я Владимир, Frontend / Fullstack-разработчик из Астаны. Больше двух лет создаю сайты и Telegram-ботов. Сейчас разрабатываю корпоративные сайты и интеграции с API. В личных проектах делаю инструменты для разработчиков." },
     { t: "callout", text: "Нужен классический PDF? Открой печатную версию по ссылке ниже и нажми «Скачать PDF» — браузер сохранит файл со всеми стилями." },
     { t: "h2", text: "Кратко" },
     {
@@ -128,6 +136,35 @@ const skills: FileNode = {
   "infra": ["Docker", "GitHub Actions", "custom GitHub Action + SARIF", "pnpm workspaces"]
 }`,
     },
+  ],
+};
+
+const apiMap: FileNode = {
+  id: "projects/api-map.md", name: "api-map.md", language: "Markdown",
+  blocks: [
+    { t: "h1", text: "API Map" },
+    { t: "p", text: "Как понять, откуда интерфейс получает данные? Расширение для Chrome и Edge собирает сетевые запросы страницы и группирует их по маршрутам API." },
+    { t: "p", text: "История структуры ответов помогает увидеть, какие поля появились, исчезли или поменяли тип. Поддерживаются JSON, NDJSON, CBOR и MessagePack." },
+    { t: "links", items: [{ label: "GitHub", href: GITHUB + "/all-repo/tree/claude/stoic-feynman-ok4tq4/apimap-ext" }] },
+  ],
+};
+
+const figmaCode: FileNode = {
+  id: "projects/figma-to-code.md", name: "figma-to-code.md", language: "Markdown",
+  blocks: [
+    { t: "h1", text: "Figma to Code" },
+    { t: "p", text: "Выбираю фрейм в Figma, проверяю результат в превью и получаю компонент для React или Vue 3. Для статических страниц есть экспорт в HTML." },
+    { t: "p", text: "Плагин переводит Auto Layout во Flexbox, переносит SVG и дизайн-токены. Для React можно выбрать Tailwind или CSS Modules." },
+    { t: "links", items: [{ label: "GitHub", href: GITHUB + "/figma-to-code" }] },
+  ],
+};
+
+const currentWork: FileNode = {
+  id: "experience/web-development.md", name: "web-development.md", language: "Markdown",
+  blocks: [
+    { t: "h1", text: "Корпоративные сайты и Telegram-боты" },
+    { t: "ul", items: currentWorkPoints },
+    { t: "tech", items: ["JavaScript", "TypeScript", "WordPress", "PHP", "Python", "aiogram", "SQLite"] },
   ],
 };
 
@@ -240,10 +277,10 @@ func instantCPU(prev, cur procSample, numCPU int) float64 {
 
 const repoAntiRot: FileNode = {
   id: "projects/repo-anti-rot.ts",
-  name: "repo-anti-rot.ts",
+  name: "repo-janitor.ts",
   language: "TypeScript",
   blocks: [
-    { t: "h1", text: "Repo Anti-Rot" },
+    { t: "h1", text: "Repo Janitor" },
     { t: "p", text: "Монитор «здоровья» и деградации репозитория. Сканирует кодовую базу на тихо накапливающийся «rot» — утёкшие секреты, заброшенные и уязвимые зависимости, стейл-ветки, стареющие TODO, мёртвый и закомментированный код, отключённые тесты, бинарный bloat — ставит балл и грейд A–F и показывает всё в дашборде. Опциональный AI-проход добавляет короткий вердикт к каждой находке через OpenRouter." },
     {
       t: "metrics",
@@ -293,7 +330,7 @@ export async function scan(ctx: RepoContext): Promise<Report> {
     },
     { t: "h2", text: "Три способа запустить" },
     { t: "ul", items: [
-      "CLI из npm: npx repo-anti-rot scan --path . — форматы terminal / json / md / sarif.",
+      "CLI из npm: npx repo-janitor scan --path . — форматы terminal / json / md / sarif.",
       "GitHub Action: uses: YpCIIIaK/repo-janitor@v1 — порог fail-on роняет сборку по грейду, комментарий в PR с разбивкой по severity, SARIF уезжает в GitHub code scanning.",
       "Дашборд: вставляешь git-URL — живой прогресс clone → сканеры → ИИ, отчёты в localStorage.",
     ] },
@@ -309,8 +346,8 @@ export async function scan(ctx: RepoContext): Promise<Report> {
     { t: "tech", items: ["TypeScript", "Next.js", "pnpm monorepo", "Node.js CLI", "GitHub Action", "SARIF", "OSV / npm / PyPI", "React Flow", "Vitest", "OpenRouter"] },
     { t: "links", items: [
       { label: "Открыть на GitHub", href: GITHUB + "/repo-janitor" },
-      { label: "Живой дашборд", href: "https://repo-anti-rot.onrender.com" },
-      { label: "Пакет в npm", href: "https://www.npmjs.com/package/repo-anti-rot" },
+      { label: "Живой дашборд", href: "https://repo-janitor.app/" },
+      { label: "Пакет в npm", href: "https://www.npmjs.com/package/repo-janitor" },
     ] },
   ],
 };
@@ -884,12 +921,12 @@ export const tree: FolderNode = {
     {
       id: "projects",
       name: "projects",
-      children: [wifi, pcHealth, repoAntiRot, bountyScanner, multiAgent, vortan, extSuite, repoVis, personalWorkspace],
+      children: [repoAntiRot, apiMap, multiAgent, figmaCode, personalWorkspace, wifi, pcHealth, bountyScanner, vortan, extSuite, repoVis],
     } as FolderNode,
     {
       id: "experience",
       name: "experience",
-      children: [hrSearch, tgBots, extensions],
+      children: [currentWork, hrSearch, tgBots, extensions],
     } as FolderNode,
     {
       id: "live",

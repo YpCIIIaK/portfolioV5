@@ -12,6 +12,15 @@ import { useEditor } from "./store";
  * Code bodies and tech-tag arrays are intentionally left as-is.
  */
 export const EN: Record<string, string> = {
+  "Я Владимир, Frontend / Fullstack-разработчик из Астаны. Больше двух лет создаю сайты и Telegram-ботов. Сейчас разрабатываю корпоративные сайты и интеграции с API. В личных проектах делаю инструменты для разработчиков.": "I’m Vladimir, a frontend and fullstack developer based in Astana. I’ve built websites and Telegram bots for over two years. At work I build corporate websites and API integrations. My own projects focus on developer tools.",
+  "Корпоративные сайты и Telegram-боты": "Corporate websites and Telegram bots",
+  "Разрабатываю адаптивные каталоги, фильтры и формы. Подключаю интерфейсы к API и обрабатываю ошибки запросов.": "I build responsive catalogs, filters and forms, connect them to APIs and handle request failures.",
+  "Дорабатываю темы WordPress и пишу на PHP обработчики REST API для связи с внешними сервисами.": "I customize WordPress themes and write PHP REST endpoints for external services.",
+  "Разрабатываю Telegram-ботов на Python и aiogram с выбором языка, приёмом заявок и выгрузкой данных в Google Sheets.": "I build multilingual Telegram bots with Python and aiogram to collect requests and export data to Google Sheets.",
+  "Как понять, откуда интерфейс получает данные? Расширение для Chrome и Edge собирает сетевые запросы страницы и группирует их по маршрутам API.": "A Chrome and Edge extension that groups page requests by API route to show where the interface gets its data.",
+  "История структуры ответов помогает увидеть, какие поля появились, исчезли или поменяли тип. Поддерживаются JSON, NDJSON, CBOR и MessagePack.": "Response history shows added, removed and retyped fields across JSON, NDJSON, CBOR and MessagePack.",
+  "Выбираю фрейм в Figma, проверяю результат в превью и получаю компонент для React или Vue 3. Для статических страниц есть экспорт в HTML.": "Select a Figma frame, review the preview and export a React or Vue 3 component, or HTML for a static page.",
+  "Плагин переводит Auto Layout во Flexbox, переносит SVG и дизайн-токены. Для React можно выбрать Tailwind или CSS Modules.": "The plugin maps Auto Layout to Flexbox and preserves SVGs and design tokens. React exports support Tailwind and CSS Modules.",
   // ---- README ----
   "Фронтенд, выросший в фуллстек. Делаю интерфейсы, которые не бесят, и бэкенд, который их кормит данными в реальном времени. 2+ года в пет-проектах, двух стартапах и коммерческой разработке.":
     "A frontend dev who grew into fullstack. I build interfaces that don't get in the way, and backends that feed them data in real time. 2+ years across pet projects, two startups and commercial work.",

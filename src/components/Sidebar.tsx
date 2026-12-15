@@ -145,7 +145,7 @@ function GitView() {
     "perf: instant per-process CPU via cumulative-time delta",
     "feat: backfill totalExperience for 227k docs",
     "feat: fan-out snapshots to N clients from one poll-loop",
-    "test: 237 unit tests for repo-anti-rot engine",
+    "test: unit tests for Repo Janitor",
   ];
   return (
     <div className="flex h-full flex-col overflow-y-auto">
