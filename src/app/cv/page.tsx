@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PrintButton } from "./PrintButton";
-import { ROLE, SUMMARY, AVAILABILITY, LANGUAGES, CONTACTS, SKILLS, EXPERIENCE, PROJECTS } from "@/lib/profile";
+import { ROLE, SUMMARY, AVAILABILITY, LANGUAGES, CONTACTS, EDUCATION, AI_USAGE, EXPERIENCE, PROJECTS } from "@/lib/profile";
+
+import { featured } from "./projects";
 
 export const metadata: Metadata = {
   title: "Владимир — резюме (Frontend / Full-Stack Developer)",
@@ -11,7 +13,7 @@ export const metadata: Metadata = {
 
 export default function CvPage() {
   return (
-    <main className="cv mx-auto max-w-[210mm] bg-white px-5 py-8 text-[13px] leading-relaxed text-neutral-900 sm:px-10 print:px-0 print:py-0">
+    <main className="cv mx-auto max-w-[210mm] bg-white px-5 py-8 text-[15px] print:text-[10pt] leading-relaxed text-[#172b38] sm:px-10 print:px-0 print:py-0">
       <style>{`
         @media print {
           @page { margin: 14mm; }
@@ -26,12 +28,18 @@ export default function CvPage() {
           overflow: visible !important;
         }
         body { display: block !important; }
-        .cv a { color: #1d4ed8; text-decoration: none; overflow-wrap: anywhere; }
-        .cv h2 { border-bottom: 1px solid #d4d4d4; }
+        .cv a { color: #00685e; text-decoration: none; overflow-wrap: anywhere; }
+        .cv li { margin-bottom: 0.32em; }
+        .cv li::marker { color: #00685e; }
+        .cv a:hover { text-decoration: underline; }
+        .cv h2 { color: #00685e; border-bottom: 1px solid #bed3d4; }
       `}</style>
       <div className="no-print mb-6 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-neutral-200 bg-neutral-50 px-4 py-3">
-        <span className="text-neutral-600">Версия для печати · обновлено 06.10.2026</span>
-        <div className="flex items-center gap-3"><Link href="/">← на сайт</Link><PrintButton /></div>
+        <Link href="/">← Портфолио</Link>
+        <div className="flex flex-wrap items-center gap-4">
+          <a href="/Vladimir-CV.pdf" download>Скачать PDF · 2 страницы</a>
+          <PrintButton />
+        </div>
       </div>
       <header className="mb-5">
         <h1 className="text-[26px] font-bold">Владимир</h1>
@@ -47,33 +55,40 @@ export default function CvPage() {
         {EXPERIENCE.map((job) => (
           <div key={job.id} className="cv-entry mb-4">
             <h3 className="font-semibold">{job.title}</h3>
-            <p className="text-[12px] text-neutral-500">{job.period}</p>
+            <p className="text-sm text-neutral-600">{job.period}</p>
             <ul className="mt-1 list-disc pl-5">{job.points.map((point) => <li key={point}>{point}</li>)}</ul>
           </div>
         ))}
       </Section>
-      <Section title="Избранные проекты">
-        {PROJECTS.map((project) => (
-          <div key={project.id} className="cv-entry mb-3">
-            <h3 className="font-semibold"><a href={`https://github.com/YpCIIIaK/${project.repo}`}>{project.title}</a></h3>
-            <p>{project.summary}</p>
-          </div>
-        ))}
-        <p>Также: Telegram Mini Apps, Go-агенты WiFi Analyzer / PC Health Monitor, Chrome MV3, Angular dashboard и UI kit.</p>
+      <Section title="Технологии">
+        <p>React, TypeScript, JavaScript, Next.js, Redux Toolkit, Zustand, HTML, CSS, WordPress.</p>
+        <p>Node.js, NestJS, PHP, Symfony, Python, PostgreSQL, Redis, OpenSearch, Docker, GitHub Actions.</p>
       </Section>
-      <Section title="Стек">
+      <Section title="Избранные проекты">
+        {featured.map((project) => (
+          <article key={project.repo} className="cv-entry mb-5">
+            <h3 className="font-semibold"><a href={`https://github.com/YpCIIIaK/${project.repo}`}>{project.title}</a></h3>
+            <p className="text-sm text-neutral-600">{project.tech}</p>
+            <p className="mt-2">{project.points[0]}</p>
+            <ul className="mt-2 list-disc pl-5">{project.points.slice(1).map((point) => <li key={point}>{point}</li>)}</ul>
+          </article>
+        ))}
+      </Section>
+      <Section title="Другие проекты">
         <ul className="list-disc pl-5">
-          {Object.entries(SKILLS).map(([group, items]) => <li key={group}><b>{group}:</b> {items.join(", ")}</li>)}
+          {PROJECTS.filter((p) => !featured.some((item) => item.repo === p.repo)).map((p) => (
+            <li key={p.id}><a href={`/?file=${encodeURIComponent(p.id)}`}>{p.title}</a> — {p.tech.slice(0, 3).join(", ")}</li>
+          ))}
         </ul>
       </Section>
-      <Section title="Образование и достижения">
-        <p>Программная инженерия, ТУСУР — неоконченное высшее. Стипендиальные IT-программы в ТГУ и AITU (Казахстан).</p>
-        <p>Второй этап Google Accelerator в составе команды Vortan.</p>
+      <Section title="Образование и дополнительные сведения">
+        <p>{EDUCATION}</p>
+        <p className="mt-2">{AI_USAGE}</p>
       </Section>
     </main>
   );
 }
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
-  return <section className="mb-5"><h2 className="mb-2 pb-1 text-[15px] font-semibold uppercase tracking-wide text-neutral-800">{title}</h2>{children}</section>;
+  return <section className="mb-5"><h2 className="mb-2 pb-1 text-[18px] font-semibold tracking-wide text-neutral-800">{title}</h2>{children}</section>;
 }

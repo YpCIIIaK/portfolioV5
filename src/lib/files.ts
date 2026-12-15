@@ -1,4 +1,4 @@
-import { SUMMARY, AVAILABILITY, LANGUAGES, CONTACTS, SKILLS, PROJECTS, projectFiles, experienceFiles } from "./profile";
+import { EDUCATION, AI_USAGE, SUMMARY, AVAILABILITY, LANGUAGES, CONTACTS, SKILLS, PROJECTS, projectFiles, experienceFiles } from "./profile";
 import type { FolderNode, FileNode, TreeNode } from "./types";
 
 export const GITHUB = "https://github.com/YpCIIIaK";
@@ -83,7 +83,7 @@ const about: FileNode = {
     { t: "h2", text: "Личное" },
     { t: "p", text: "Спорт: баскетбол, фитнес, горные лыжи, коньки/ролики, плавание и водное поло." },
     { t: "divider" },
-    { t: "p", text: "Образование: «Программная инженерия», ТУСУР (неоконченное высшее). Также стипендиальные IT-программы в ТГУ и AITU." },
+    { t: "p", text: EDUCATION },
   ],
 };
 
@@ -94,25 +94,19 @@ const resume: FileNode = {
   blocks: [
     { t: "h1", text: "📄 Резюме" },
     { t: "p", text: SUMMARY },
-    { t: "callout", text: "Нужен классический PDF? Открой печатную версию по ссылке ниже и нажми «Скачать PDF» — браузер сохранит файл со всеми стилями." },
-    { t: "h2", text: "Кратко" },
-    {
-      t: "ul",
-      items: [
-        "2+ года: агентские проекты, HR-tech, стартап и собственные продукты",
-        "Frontend: React 18/19, TypeScript strict, Next.js, Angular 19, Vue 3",
-        "Backend: Node.js / NestJS, Convex, PostgreSQL, Go, PHP / Symfony, Python",
-        "AI: OpenRouter / Claude API, RAG, мультиагентные системы",
-      ],
-    },
-    {
-      t: "links",
-      items: [
-        { label: "📥 Открыть печатную версию (PDF)", href: "/cv" },
-        { label: "GitHub", href: GITHUB },
-        ...CONTACTS.filter((link) => link.label !== "GitHub"),
-      ],
-    },
+    { t: "p", text: AVAILABILITY },
+    { t: "links", items: [
+      { label: "Полное резюме", href: "/cv" },
+      { label: "PDF · 2 страницы", href: "/Vladimir-CV.pdf" },
+      ...CONTACTS,
+    ] },
+    { t: "h2", text: "Опыт работы" },
+    ...experienceFiles.flatMap((job) => job.blocks.map((block) =>
+      block.t === "h1" ? { ...block, t: "h3" as const } : block
+    )),
+    { t: "h2", text: "Образование" },
+    { t: "p", text: EDUCATION },
+    { t: "p", text: AI_USAGE },
   ],
 };
 

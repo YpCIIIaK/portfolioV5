@@ -1,6 +1,6 @@
 import type { FileNode } from "./types";
 
-// Shared by the portfolio, printable CV and assistant. Updated 2026-10-23.
+// Shared by the portfolio, printable CV and assistant.
 export const PROFILE_EN: Record<string, string> = {};
 function text(ru: string, en: string): string {
   PROFILE_EN[ru] = en;
@@ -9,12 +9,20 @@ function text(ru: string, en: string): string {
 
 export const ROLE = "Frontend / Full-Stack Developer";
 export const SUMMARY = text(
-  "Frontend / Full-Stack разработчик с опытом 2+ года: клиентские проекты веб-агентства, HR-tech, криптостартап и собственные продукты. Создаю интерфейсы на React / Next.js и TypeScript, пишу бэкенд на Node.js / NestJS, разрабатываю ботов, Mini Apps и инструменты с ИИ.",
-  "Frontend / Full-Stack developer with 2+ years across agency client work, HR-tech, a crypto startup and my own products. I build React / Next.js interfaces with TypeScript, Node.js / NestJS backends, bots, Mini Apps and AI tools.",
+  "Больше двух лет разрабатываю сайты и Telegram-ботов. Работаю с React, TypeScript и Node.js. Среди моих проектов — расширения для Chrome и Edge, плагин для Figma и инструменты для разработчиков.",
+  "I’ve built websites and Telegram bots for over two years. I work with React, TypeScript and Node.js. My projects include Chrome and Edge extensions, a Figma plugin and developer tools.",
 );
 export const AVAILABILITY = text(
-  "Казахстан · удалённая работа с гибким графиком. Full-time, part-time, контракт или проектная работа.",
-  "Kazakhstan · remote work with a flexible schedule. Full-time, part-time, contract or project-based work.",
+  "Астана, Казахстан · офис, гибрид или удалённая работа.",
+  "Astana, Kazakhstan · on-site, hybrid or remote.",
+);
+export const EDUCATION = text(
+  "ТУСУР — программная инженерия. Astana IT University (AITU) и ТГУ — стипендиальные программы в сфере ИТ. Обучение не завершено.",
+  "TUSUR — Software Engineering. Astana IT University and TSU — IT scholarship programs. Studies not completed.",
+);
+export const AI_USAGE = text(
+  "Активно использую ИИ, чтобы ускорять разработку и автоматизировать рутинные задачи.",
+  "I use AI tools to speed up development and automate routine tasks.",
 );
 export const LANGUAGES = text("Языки: русский — родной, английский — B2+.", "Languages: Russian — native, English — B2+.");
 export const CONTACTS = [
@@ -37,42 +45,46 @@ export const EXPERIENCE = [
     id: "experience/factum.md", title: "Factum · Frontend / WordPress Developer",
     period: text("2026 — настоящее время · клиентские проекты", "2026 — present · client work"),
     points: [
-      text("Сайт агентства factum.agency: 51 блок для 9 отраслевых страниц (Figma → PHP-шаблоны), редизайн раздела проектов и плагин Factum Sync для мультисайта — перенёс кейсы и направления на 14 региональных сайтов и обновляю их контент из одного места.", "Agency site factum.agency: 51 blocks for 9 industry pages (Figma → PHP templates), a redesigned projects section and the Factum Sync multisite plugin — moved case studies and service pages to 14 regional sites and keep their content updated from one place."),
-      text("Интеграции: формы CF7 / WooCommerce в Битрикс24 через приложение и вебхуки, заявки в Telegram, GTM + Метрика с отслеживанием форм. Внутренний AI-бот студии, Telegram-бот с каталогом техники и Telegram Mini App.", "Integrations: CF7 / WooCommerce forms to Bitrix24 via an app and webhooks, leads to Telegram, GTM + Yandex Metrica form tracking. An internal AI bot for the studio, a Telegram catalog bot and a Telegram Mini App."),
-      text("Фронтенд-поддержка 7+ клиентских сайтов: исправление багов, доработка и обновление функционала и визуала.", "Front-end support for 7+ client sites: bug fixes, improvements and updates to features and visuals."),
-      text("Корпоративный сайт производственной компании: работа с действующей кодовой базой (главная + 12 страниц), 11 новых секций и переработка 4 блоков. Адаптив без мобильных макетов, передача с документацией.", "Manufacturing company website: took over a live codebase (home + 12 pages), built 11 new sections and reworked 4 blocks. Responsive layouts without mobile mockups; documented handover."),
-      text("Собственная WordPress-тема с нуля: шаблоны, CPT, модель контента на ACF PRO и формы CF7. Миграция файлов, БД и медиа через Docker → staging → deploy; Playwright e2e.", "Custom WordPress theme from scratch: templates, CPTs, ACF PRO content model and CF7 forms. Files, database and media migration via Docker → staging → deploy; Playwright e2e."),
-      text("Технический и SEO-аудит сайта на четырёх языках: региональные страницы, Polylang, Yoast, GA4/GTM.", "Technical and SEO audit of a four-language site: regional pages, Polylang, Yoast, GA4/GTM."),
-      text("Сайт медицинского центра и лендинги: сортировка, расширения админки ACF, GSAP-анимации и автоматизация на Python. Формы, адаптивная вёрстка и переключаемые кейсы на Swiper.", "Medical center website and landing pages: sorting, ACF admin extensions, GSAP animations and Python automation. Forms, responsive layouts and switchable Swiper case studies."),
+      text("Разрабатываю и поддерживаю корпоративные сайты, интернет-магазины и лендинги. Верстаю по макетам Figma, дорабатываю страницы и исправляю ошибки.", "I build and maintain corporate websites, online stores and landing pages from Figma designs."),
+      text("Разрабатываю темы и плагины WordPress. Настраиваю типы записей и поля ACF, чтобы редакторы могли менять контент через админ-панель.", "I develop WordPress themes and plugins with custom post types and ACF fields for editors."),
+      text("Для сайта агентства доработал раздел проектов и настроил синхронизацию кейсов между региональными сайтами через Factum Sync в WordPress Multisite.", "I updated the agency’s project pages and synchronized case studies across regional sites using Factum Sync on WordPress Multisite."),
+      text("Подключаю Contact Form 7 и WooCommerce к Битрикс24 через вебхуки. Настраиваю уведомления о заявках в Telegram и отслеживание событий в Google Tag Manager.", "I connect Contact Form 7 and WooCommerce to Bitrix24 via webhooks and set up Telegram notifications and Google Tag Manager events."),
+      text("Переношу сайты между серверами, включая базы данных и медиатеку. Настраиваю языковые версии в Polylang.", "I migrate sites, databases and media between servers and configure multilingual content in Polylang."),
     ],
   },
   {
     id: "experience/hr-search-platform.md", title: "HR-tech · Full-Stack Intern",
     period: text("Стажировка · React / NestJS / OpenSearch", "Internship · React / NestJS / OpenSearch"),
     points: [
-      text("Фильтры поиска на React 18 + Redux Toolkit: состояние в URL и валидация zod. Расчёт стажа со слиянием пересекающихся интервалов.", "React 18 + Redux Toolkit search filters with URL state and zod validation. Experience calculation that merges overlapping date intervals."),
-      text("Бэкенд на NestJS, PostgreSQL и OpenSearch по базе 15+ млн профилей: оптимизация SQL-запросов через индексы, идемпотентный backfill 30+ млн документов без дублей, проверка данных и восстановление фильтра по стажу.", "NestJS, PostgreSQL and OpenSearch backend over 15M+ candidate profiles: SQL query optimization with indexes, an idempotent backfill of 30M+ documents with no duplicates, data validation and a fixed experience range filter."),
-      text("Сервис синхронизации PostgreSQL → OpenSearch: ежечасный инкремент по watermark в Redis, keyset-пагинация по (syncAt, id), нормализация JSONB-данных (навыки, страны, языки), маппинг индекса и подсказки на edge-ngram.", "PostgreSQL → OpenSearch sync service: hourly incremental runs with a Redis watermark, keyset pagination over (syncAt, id), JSONB normalization (skills, countries, languages), index mapping and edge-ngram suggestions."),
-      text("Изменения объединены в stage; GitHub Actions CI и развёртывание через ArgoCD.", "Changes merged to stage with GitHub Actions CI and ArgoCD deployment."),
+      text("Разработал фильтры поиска на React и Redux Toolkit. Сохранял параметры в URL и проверял их через Zod. Для расчёта стажа объединил пересекающиеся периоды работы.", "I developed React and Redux Toolkit search filters with URL state, Zod validation and overlap-aware experience calculation."),
+      text("Оптимизировал SQL-запросы с помощью индексов в базе из 15+ млн профилей. Реализовал загрузку более 30 млн документов в OpenSearch без дублей при повторном запуске.", "I optimized SQL queries for over 15 million profiles and built a repeatable import for over 30 million OpenSearch documents."),
+      text("Разработал сервис почасовой синхронизации PostgreSQL и OpenSearch. Для выборки изменений использовал поля syncAt и id, для хранения позиции — Redis.", "I built hourly PostgreSQL to OpenSearch synchronization with a Redis watermark and pagination on syncAt and id."),
+      text("Настроил маппинг индекса и автодополнение через edge n-gram.", "I configured index mappings and edge n-gram autocomplete."),
+      text("Изменения прошли CI в GitHub Actions и вошли в тестовую сборку. Для развёртывания использовали Argo CD.", "Changes went through GitHub Actions CI and were deployed to staging with Argo CD."),
     ],
   },
   {
     id: "experience/vortan.md", title: "Vortan · Frontend / Full-Stack",
     period: text("4+ месяца · core-команда стартапа", "4+ months · startup core team"),
     points: [
-      text("Интерфейсы крипто-инструментов: стратегии, бэктестинг, аналитика, управление торговыми ботами и данные в реальном времени.", "Crypto tooling interfaces: strategies, backtesting, analytics, trading-bot management and real-time data."),
-      text("Команда прошла во второй этап Google Accelerator.", "The team reached stage 2 of the Google Accelerator."),
+      text("Разрабатывал интерфейсы для настройки торговых стратегий, тестирования на исторических данных и управления ботами.", "I built interfaces to configure trading strategies, test them on historical data and manage bots."),
+      text("Подключил котировки Binance по REST и WebSocket. Реализовал повторное подключение через RxJS с увеличением интервала между попытками.", "I integrated Binance REST and WebSocket quotes and implemented retries with exponential backoff using RxJS."),
     ],
   },
   {
     id: "experience/telegram-bots.md", title: "YourTar · Telegram Bot Developer",
     period: text("Около 6 месяцев · PHP / Python", "About 6 months · PHP / Python"),
-    points: [text("Боты отчётности розничного магазина, онлайн-школы и учёта абонементов: административные команды, уведомления, интеграции и автоматизация отчётов.", "Bots for retail reporting, an online school and membership tracking: admin commands, notifications, integrations and automated reports.")],
+    points: [
+      text("Разрабатывал ботов для отчётности магазина, онлайн-школы и учёта абонементов. Реализовал административные команды, разграничение прав и уведомления.", "Bots for retail reporting, an online school and membership tracking: admin commands, notifications, integrations and automated reports."),
+      text("Автоматизировал обработку почты по IMAP и подготовку отчётов в Excel по расписанию.", "I automated IMAP email processing and scheduled Excel reports."),
+    ],
   },
   {
     id: "experience/paraweb.md", title: "Paraweb · Web Developer Intern",
     period: text("1 месяц · стажировка", "1 month · internship"),
-    points: [text("Frontend-фичи и исправления ошибок в production-проекте; Git-flow и code review.", "Production frontend features and bug fixes; Git-flow and code review.")],
+    points: [
+      text("Дорабатывал интерфейс действующего сайта и исправлял ошибки. Работал с Git Flow и участвовал в ревью кода.", "Production frontend features and bug fixes; Git-flow and code review."),
+    ],
   },
 ];
 
