@@ -1,5 +1,6 @@
 "use client";
 
+import { track } from "@/lib/track";
 import { useEffect, useRef, useState } from "react";
 import { X, TerminalIcon } from "lucide-react";
 import { useEditor } from "@/lib/store";
@@ -45,6 +46,7 @@ export function Terminal() {
 
   const run = (raw: string) => {
     const cmd = raw.trim();
+    if (cmd) track(`терминал: ${cmd}`);
     setLines((l) => [...l, { type: "in", text: cmd }]);
     if (cmd) {
       setHistory((h) => [...h, cmd]);
@@ -70,12 +72,12 @@ export function Terminal() {
         ]);
         break;
       case "whoami":
-        print(["Vladimir — Fullstack Developer (frontend → backend).", "Astana / remote. Open to work."]);
+        print(["Vladimir — Frontend / Full-Stack Developer.", "Kazakhstan / remote. Flexible schedule, full-time or part-time."]);
         break;
       case "about":
         print([
-          "2+ года: пет-проекты, 2 стартапа, коммерческая разработка ботов.",
-          "Frontend (React/TS/Next) + Backend (Go-агенты, Node, PHP/Symfony) + AI.",
+          "2+ года: Factum, HR-tech, Vortan, боты и собственные продукты.",
+          "React/TS/Next + Node/NestJS/Convex + WordPress + AI.",
           "Tip: `cat about/about.md`",
         ]);
         break;
@@ -110,7 +112,7 @@ export function Terminal() {
       case "skills":
         print([
           "frontend : React 18/19 · TypeScript · Next.js · Angular 19 · Vue 3",
-          "backend  : Go (gopsutil, gorilla/ws) · Node.js · PHP/Symfony · Python",
+          "backend  : Node.js · NestJS · Convex · Go · PHP/Symfony · Python",
           "realtime : WebSocket auto-reconnect · multiplexed streams",
           "ai       : OpenRouter · Claude API · RAG · multi-agent chains",
         ]);
@@ -120,13 +122,13 @@ export function Terminal() {
           print([
             "a1b2c3d feat: multi-agent arena — visual chain builder",
             "e4f5g6h perf: instant per-process CPU via time-delta",
-            "i7j8k9l feat: backfill totalExperience for 227k docs",
+            "i7j8k9l feat: backfill totalExperience for 30M+ docs",
           ]);
         else print(["usage: git log"]);
         break;
       case "social":
       case "contact":
-        print([`GitHub : ${GITHUB}`, "Email  : bigboyvova01@gmail.com", "Tip: `cat contact/contact.tsx` для формы"]);
+        print([`GitHub : ${GITHUB}`, "Telegram: https://t.me/bigboyvova", "Email  : bigboyvova01@gmail.com", "Tip: `cat contact/contact.tsx` для формы"]);
         break;
       case "clear":
         setLines([]);

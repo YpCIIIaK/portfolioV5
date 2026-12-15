@@ -1,5 +1,6 @@
 "use client";
 
+import { PROFILE_EN } from "./profile";
 import { useEditor } from "./store";
 
 /**
@@ -12,15 +13,15 @@ import { useEditor } from "./store";
  * Code bodies and tech-tag arrays are intentionally left as-is.
  */
 export const EN: Record<string, string> = {
-  "Я Владимир, Frontend / Fullstack-разработчик из Астаны. Больше двух лет создаю сайты и Telegram-ботов. Сейчас разрабатываю корпоративные сайты и интеграции с API. В личных проектах делаю инструменты для разработчиков.": "I’m Vladimir, a frontend and fullstack developer based in Astana. I’ve built websites and Telegram bots for over two years. At work I build corporate websites and API integrations. My own projects focus on developer tools.",
-  "Корпоративные сайты и Telegram-боты": "Corporate websites and Telegram bots",
-  "Разрабатываю адаптивные каталоги, фильтры и формы. Подключаю интерфейсы к API и обрабатываю ошибки запросов.": "I build responsive catalogs, filters and forms, connect them to APIs and handle request failures.",
-  "Дорабатываю темы WordPress и пишу на PHP обработчики REST API для связи с внешними сервисами.": "I customize WordPress themes and write PHP REST endpoints for external services.",
-  "Разрабатываю Telegram-ботов на Python и aiogram с выбором языка, приёмом заявок и выгрузкой данных в Google Sheets.": "I build multilingual Telegram bots with Python and aiogram to collect requests and export data to Google Sheets.",
-  "Как понять, откуда интерфейс получает данные? Расширение для Chrome и Edge собирает сетевые запросы страницы и группирует их по маршрутам API.": "A Chrome and Edge extension that groups page requests by API route to show where the interface gets its data.",
-  "История структуры ответов помогает увидеть, какие поля появились, исчезли или поменяли тип. Поддерживаются JSON, NDJSON, CBOR и MessagePack.": "Response history shows added, removed and retyped fields across JSON, NDJSON, CBOR and MessagePack.",
-  "Выбираю фрейм в Figma, проверяю результат в превью и получаю компонент для React или Vue 3. Для статических страниц есть экспорт в HTML.": "Select a Figma frame, review the preview and export a React or Vue 3 component, or HTML for a static page.",
-  "Плагин переводит Auto Layout во Flexbox, переносит SVG и дизайн-токены. Для React можно выбрать Tailwind или CSS Modules.": "The plugin maps Auto Layout to Flexbox and preserves SVGs and design tokens. React exports support Tailwind and CSS Modules.",
+  "Избранные проекты": "Selected projects",
+  "Пользуясь сайтом, вы соглашаетесь с политикой конфиденциальности: сайт собирает статистику визитов и записывает действия на странице (без вводимого текста).": "By using this site you agree to the privacy policy: it collects visit statistics and records on-page activity (without the text you type).",
+  "Понятно": "Got it",
+  "Подробнее": "Read more",
+  "WordPress: собственные темы, CPT, ACF PRO, CF7, Polylang": "WordPress: custom themes, CPT, ACF PRO, CF7, Polylang",
+  "2+ года: агентские проекты, HR-tech, стартап и собственные продукты": "2+ years: agency projects, HR-tech, a startup and my own products",
+  "Один из проектов по мультиагентным системам. Web-приложение: мульти-модельный чат, конфигурируемые DAG-пайплайны («Арена») и симуляция событий поверх OpenRouter + локальных моделей Ollama.": "A multi-agent project: multi-model chat, configurable DAG pipelines (Arena) and event simulation using OpenRouter and local Ollama models.",
+  "Оптимизация токенов: сжатие контекста, RAG, умное чтение файлов.": "Token optimization: context compression, RAG and selective file reading.",
+  "Архивный срез на 19.06.2026. Это не текущие расходы и не полный список используемых сегодня инструментов; актуальную работу описывают разделы опыта и проектов.": "Archived snapshot from June 19, 2026. These are not current expenses or a complete list of today's tools; see experience and projects for current work.",
   // ---- README ----
   "Фронтенд, выросший в фуллстек. Делаю интерфейсы, которые не бесят, и бэкенд, который их кормит данными в реальном времени. 2+ года в пет-проектах, двух стартапах и коммерческой разработке.":
     "A frontend dev who grew into fullstack. I build interfaces that don't get in the way, and backends that feed them data in real time. 2+ years across pet projects, two startups and commercial work.",
@@ -56,8 +57,8 @@ export const EN: Record<string, string> = {
   "Личное": "Personal",
   "Спорт: баскетбол, фитнес, горные лыжи, коньки/ролики, плавание и водное поло.":
     "Sports: basketball, fitness, skiing, skating/rollerblading, swimming and water polo.",
-  "Образование: «Программная инженерия», ТУСУР (ожидаемое окончание 2028). Также стипендиальные IT-программы в ТГУ и AITU.":
-    "Education: Software Engineering, TUSUR (expected graduation 2028). Also scholarship IT programs at TSU and AITU.",
+  "Образование: «Программная инженерия», ТУСУР (неоконченное высшее). Также стипендиальные IT-программы в ТГУ и AITU.":
+    "Education: Software Engineering, TUSUR (incomplete). Also scholarship IT programs at TSU and AITU.",
 
   // ---- Skills ----
   "Технический стек": "Tech stack",
@@ -271,14 +272,14 @@ export const EN: Record<string, string> = {
 
   // ---- HR Search Platform ----
   "Поисковый движок по базе кандидатов (стажировка)": "Candidate-database search engine (internship)",
-  "Роль: Backend / Search Engineer. HR-платформа для рекрутеров с полнотекстовым поиском по базе из 227k+ профилей кандидатов (импорт из LinkedIn-дампов). Работал с реальным продакшен-объёмом данных.":
-    "Role: Backend / Search Engineer. An HR platform for recruiters with full-text search over a base of 227k+ candidate profiles (imported from LinkedIn dumps). Worked with real production-scale data.",
-  "227 249 живых документов в OpenSearch 2.12 (форк Elasticsearch 7.10), PostgreSQL как источник истины. Не учебный датасет — настоящий прод-объём и настоящие «грязные» данные.":
-    "227,249 live documents in OpenSearch 2.12 (a fork of Elasticsearch 7.10), PostgreSQL as the source of truth. Not a toy dataset — real production scale and real \"dirty\" data.",
+  "Роль: Backend / Search Engineer. HR-платформа для рекрутеров с полнотекстовым поиском по базе из 15+ млн профилей кандидатов (импорт из LinkedIn-дампов). Работал с реальным продакшен-объёмом данных.":
+    "Role: Backend / Search Engineer. An HR platform for recruiters with full-text search over a base of 15M+ candidate profiles (imported from LinkedIn dumps). Worked with real production-scale data.",
+  "30+ млн живых документов в OpenSearch 2.12 (форк Elasticsearch 7.10), PostgreSQL как источник истины. Не учебный датасет — настоящий прод-объём и настоящие «грязные» данные.":
+    "30M+ live documents in OpenSearch 2.12 (a fork of Elasticsearch 7.10), PostgreSQL as the source of truth. Not a toy dataset — real production scale and real \"dirty\" data.",
   "Что сделал": "What I did",
   "🔍 Поисковый индекс и пайплайн данных": "🔍 Search index and data pipeline",
-  "Развернул изолированную песочницу OpenSearch (как в проде), индекс на 227 249 реальных документов.":
-    "Set up an isolated OpenSearch sandbox (prod-like), an index of 227,249 real documents.",
+  "Развернул изолированную песочницу OpenSearch (как в проде), индекс на 30+ млн реальных документов.":
+    "Set up an isolated OpenSearch sandbox (prod-like), an index of 30M+ real documents.",
   "Спроектировал маппинг полей под полнотекстовый поиск: анализаторы, разделение keyword vs text, edge-ngram автокомплит по навыкам / компаниям / должностям.":
     "Designed the field mapping for full-text search: analyzers, keyword vs text separation, edge-ngram autocomplete over skills / companies / job titles.",
   "⚡ Инкрементальная синхронизация Postgres → OpenSearch": "⚡ Incremental Postgres → OpenSearch sync",
@@ -294,8 +295,8 @@ export const EN: Record<string, string> = {
   "Параллельная занятость не должна раздувать стаж. Сливаем пересекающиеся интервалы дат и считаем реально отработанные месяцы.":
     "Parallel employment shouldn't inflate seniority. We merge overlapping date intervals and count the actually worked months.",
   "📊 Оптимизация «непросмотренных кандидатов» (доказано бенчмарком)": "📊 Optimizing \"unseen candidates\" (proven by benchmark)",
-  "Прод-баг: при >10k просмотренных кандидаты дублировались при прокрутке. Провёл нагрузочный бенчмарк 4 стратегий исключения на 227k (медиана 25 прогонов) и доказал замерами: exclude by _id ≈ exclude by field (выигрыша нет), а must_not деградирует линейно (36 мс + 2 МБ payload на 50k исключённых).":
-    "Prod bug: with >10k viewed, candidates duplicated on scroll. I ran a load benchmark of 4 exclusion strategies on 227k (median of 25 runs) and proved by measurement: exclude by _id ≈ exclude by field (no gain), while must_not degrades linearly (36 ms + 2 MB payload at 50k excluded).",
+  "Прод-баг: при >10k просмотренных кандидаты дублировались при прокрутке. Провёл нагрузочный бенчмарк 4 стратегий исключения на 30+ млн (медиана 25 прогонов) и доказал замерами: exclude by _id ≈ exclude by field (выигрыша нет), а must_not деградирует линейно (36 мс + 2 МБ payload на 50k исключённых).":
+    "Prod bug: with >10k viewed, candidates duplicated on scroll. I ran a load benchmark of 4 exclusion strategies on 30M+ (median of 25 runs) and proved by measurement: exclude by _id ≈ exclude by field (no gain), while must_not degrades linearly (36 ms + 2 MB payload at 50k excluded).",
   "Корень исходного бага: from/size + сорт без уникального тай-брейкера.":
     "Root of the original bug: from/size + a sort without a unique tie-breaker.",
   "Решение: курсорная пагинация search_after со стабильным total-order сортом → плоский took ~7 мс на любой глубине и устранение дублей by design.":
@@ -623,7 +624,7 @@ export const EN: Record<string, string> = {
 /** Translate a single string for the given language (falls back to the original). */
 export function translate(lang: "ru" | "en", text: string): string {
   if (lang === "ru") return text;
-  return EN[text] ?? text;
+  return PROFILE_EN[text] ?? EN[text] ?? text;
 }
 
 /** Hook returning a translate function bound to the current language. */

@@ -5,6 +5,20 @@ import { allFiles } from "./files";
  * Lets the AI assistant "open" the file most related to a question.
  */
 const KEYWORDS: Record<string, string[]> = {
+  "projects/readme-studio.tsx": ["readme studio", "svg", "readme", "карточк", "анимац", "custom-readme"],
+  "projects/argus.ts": ["argus", "аргус", "discord", "дискорд", "агент", "делегир", "координатор", "bounty", "баунти", "дайджест", "redis"],
+  "projects/property-inbox.tsx": ["property", "convex", "арендатор", "tenant", "недвижим", "inbox"],
+  "projects/figma-copy.tsx": ["figma", "фигма", "плагин", "дизайн", "конвертер"],
+  "projects/yasen-store.js": ["мебел", "furniture", "ясень", "3d", "three", "шкаф", "конструктор", "dxf", "чпу"],
+  "projects/physlab-3d.js": ["физик", "physics", "rapier", "wasm", "webassembly", "симулятор", "песочниц", "3d"],
+  "projects/job-search-tool.ts": ["job", "ваканс", "hh", "резюме", "resume", "jobsearch", "отклик"],
+  "projects/hephaestus.ts": ["hephaestus", "гефест", "dag", "пайплайн", "pipeline", "ollama", "bm25"],
+  "projects/cyberpath.html": ["cyber", "кибер", "безопасн", "owasp", "mitre", "pentest", "cyberpath", "tryhackme"],
+  "projects/personal-workspace.tsx": ["workspace", "portfolio", "портфолио", "кабинет"],
+  "experience/factum.md": ["factum", "фактум", "wordpress", "acf", "cf7", "cms", "агентств"],
+  "experience/paraweb.md": ["paraweb", "паравеб"],
+  "experience/vortan.md": ["vortan", "акселератор", "стартап"],
+
   "projects/wifi-analyzer.go": [
     "go", "golang", "голанг", "wifi", "wi-fi", "вайфай", "сеть", "сети", "network",
     "приватн", "privacy", "netsh", "nmcli", "трафик", "agent", "агент",
@@ -13,7 +27,8 @@ const KEYWORDS: Record<string, string[]> = {
     "go", "golang", "голанг", "монитор", "monitor", "cpu", "процесс", "майнер",
     "температур", "троттл", "здоровь", "health", "метрик", "gopsutil",
   ],
-  "projects/repo-anti-rot.ts": [
+  "projects/repo-janitor.ts": [
+    "janitor", "repo janitor",
     "security", "безопас", "секрет", "secret", "scanner", "скан", "анти", "rot",
     "репозитор", "качеств", "sarif", "cli", "github action", "уязвим", "lint",
   ],
@@ -38,7 +53,7 @@ const KEYWORDS: Record<string, string[]> = {
   ],
   "experience/hr-search-platform.md": [
     "hr", "поиск", "search", "opensearch", "кандидат", "nestjs", "стажир",
-    "стаж", "опыт работ", "227", "backfill",
+    "стаж", "опыт работ", "30 млн", "backfill",
   ],
   "experience/telegram-bots.md": [
     "telegram", "телеграм", "бот", "bots", "php", "python", "отчётн", "yourtar",
