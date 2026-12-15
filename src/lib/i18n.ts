@@ -22,6 +22,11 @@ export const EN: Record<string, string> = {
   "Один из проектов по мультиагентным системам. Web-приложение: мульти-модельный чат, конфигурируемые DAG-пайплайны («Арена») и симуляция событий поверх OpenRouter + локальных моделей Ollama.": "A multi-agent project: multi-model chat, configurable DAG pipelines (Arena) and event simulation using OpenRouter and local Ollama models.",
   "Оптимизация токенов: сжатие контекста, RAG, умное чтение файлов.": "Token optimization: context compression, RAG and selective file reading.",
   "Архивный срез на 19.06.2026. Это не текущие расходы и не полный список используемых сегодня инструментов; актуальную работу описывают разделы опыта и проектов.": "Archived snapshot from June 19, 2026. These are not current expenses or a complete list of today's tools; see experience and projects for current work.",
+  "Полное резюме": "Full resume",
+  "PDF · 2 страницы": "PDF · 2 pages",
+  "Образование": "Education",
+  "Опыт работы": "Experience",
+  "📄 Резюме": "Resume",
   // ---- README ----
   "Фронтенд, выросший в фуллстек. Делаю интерфейсы, которые не бесят, и бэкенд, который их кормит данными в реальном времени. 2+ года в пет-проектах, двух стартапах и коммерческой разработке.":
     "A frontend dev who grew into fullstack. I build interfaces that don't get in the way, and backends that feed them data in real time. 2+ years across pet projects, two startups and commercial work.",

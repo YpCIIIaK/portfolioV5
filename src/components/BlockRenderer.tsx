@@ -20,6 +20,7 @@ export function BlockRenderer({ blocks }: { blocks: Block[] }) {
 
 function BlockView({ block: b }: { block: Block }) {
   const tr = useTr();
+  const en = useEditor((state) => state.lang === "en");
   const openFile = useEditor((state) => state.openFile);
   switch (b.t) {
     case "h1":
@@ -106,7 +107,7 @@ function BlockView({ block: b }: { block: Block }) {
           {b.items.map((l, i) => (
             <a
               key={i}
-              href={l.href}
+              href={en && l.href === "/cv" ? "/cv/en" : en && l.href === "/Vladimir-CV.pdf" ? "/Vladimir-CV-EN.pdf" : l.href}
               target={l.href.startsWith("/?file=") ? undefined : "_blank"}
               rel="noreferrer"
               onClick={(event) => {

@@ -480,7 +480,7 @@ function StationPanel({ index, onGo, onOpen }: { index: number; onGo: (i: number
                   >
                     <Send size={14} /> Telegram
                   </a>
-                  <a href="/cv" target="_blank" className="flex items-center gap-1.5 rounded-full border border-[var(--line)] px-4 py-2 text-[13px]">
+                  <a href={l("/cv", "/cv/en")} target="_blank" className="flex items-center gap-1.5 rounded-full border border-[var(--line)] px-4 py-2 text-[13px]">
                     <FileText size={14} /> {l("Резюме PDF", "Resume PDF")}
                   </a>
                   <button onClick={() => scrollToSection("contact")} className="rounded-full border border-[var(--line)] px-4 py-2 text-[13px]">

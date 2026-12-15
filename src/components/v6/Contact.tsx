@@ -51,7 +51,7 @@ export function Contact() {
   const links = [
     { href: "https://t.me/bigboyvova", label: "Telegram", sub: "@bigboyvova", Icon: Send },
     { href: "https://github.com/YpCIIIaK", label: "GitHub", sub: "YpCIIIaK", Icon: FolderGit2 },
-    { href: "/cv", label: l("Резюме", "Resume"), sub: "PDF", Icon: FileText },
+    { href: l("/cv", "/cv/en"), label: l("Резюме", "Resume"), sub: "PDF", Icon: FileText },
   ];
 
   return (

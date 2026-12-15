@@ -40,7 +40,7 @@ export function Palette({ open, onClose, onBack }: { open: boolean; onClose: () 
         Icon: FolderOpen,
         run: () => window.dispatchEvent(new CustomEvent("v6-goto-station", { detail: p.id })),
       })),
-      { id: "cv", label: l("Резюме PDF", "Resume PDF"), group: l("Действия", "Actions"), Icon: FileText, run: () => window.open("/cv", "_blank") },
+      { id: "cv", label: l("Резюме PDF", "Resume PDF"), group: l("Действия", "Actions"), Icon: FileText, run: () => window.open(l("/cv", "/cv/en"), "_blank") },
       { id: "ide", label: l("Вернуться в VS Code", "Back to VS Code"), group: l("Действия", "Actions"), Icon: Code2, run: onBack },
     ],
     [l, onBack],
