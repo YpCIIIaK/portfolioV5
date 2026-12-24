@@ -226,6 +226,9 @@ export function Showcase() {
           <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-4 py-8 text-[13px] text-[var(--muted)] sm:flex-row sm:px-6">
             <span>© {new Date().getFullYear()} Vladimir · Portfolio 6.0</span>
             <div className="flex items-center gap-4">
+              <a href="/evolution" className="hover:text-[var(--fg)]">
+                {l("Эволюция увлечений", "Evolution of interests")}
+              </a>
               <a href={lang === "en" ? "/privacy#en" : "/privacy"} className="hover:text-[var(--fg)]">
                 {l("Конфиденциальность", "Privacy")}
               </a>

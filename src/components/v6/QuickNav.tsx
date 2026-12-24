@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { Code2, CornerDownLeft, FileText, FolderOpen, Hash, Search } from "lucide-react";
+import { Code2, CornerDownLeft, FileText, GitBranch, FolderOpen, Hash, Search } from "lucide-react";
 import { PROJECTS } from "@/lib/profile";
 import { SECTIONS, scrollToSection } from "./Showcase";
 import { useL } from "./ui";
@@ -41,6 +41,7 @@ export function Palette({ open, onClose, onBack }: { open: boolean; onClose: () 
         run: () => window.dispatchEvent(new CustomEvent("v6-goto-station", { detail: p.id })),
       })),
       { id: "cv", label: l("Резюме PDF", "Resume PDF"), group: l("Действия", "Actions"), Icon: FileText, run: () => window.open(l("/cv", "/cv/en"), "_blank") },
+      { id: "evolution", label: l("Эволюция увлечений", "Evolution of interests"), group: l("Действия", "Actions"), Icon: GitBranch, run: () => window.location.assign("/evolution") },
       { id: "ide", label: l("Вернуться в VS Code", "Back to VS Code"), group: l("Действия", "Actions"), Icon: Code2, run: onBack },
     ],
     [l, onBack],

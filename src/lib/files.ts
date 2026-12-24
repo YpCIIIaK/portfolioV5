@@ -20,7 +20,7 @@ const readme: FileNode = {
     { t: "callout", text: "Совет: это VSCode. Открывай файлы слева, жми ⌘K / Ctrl+K для палитры команд, и попробуй терминал внизу — он живой." },
     { t: "p", text: AVAILABILITY },
     { t: "p", text: LANGUAGES },
-    { t: "links", items: [{ label: "CV / PDF", href: "/cv" }, ...CONTACTS] },
+    { t: "links", items: [{ label: "CV / PDF", href: "/cv" }, { label: "Эволюция увлечений", href: "/evolution" }, ...CONTACTS] },
     { t: "h2", text: "Избранные проекты" },
     ...PROJECTS.slice(0, 6).flatMap((project) => [
       { t: "h3" as const, text: project.title },
