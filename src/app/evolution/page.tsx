@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Evolution } from "@/components/evolution/Evolution";
 
 const title = "Эволюция увлечений · Vladimir";
-const description = "От первого бота в архиве .rar до проверки 10 000 репозиториев: как менялись мои проекты с 2022 года.";
+const description = "От первого бота в архиве .rar до проверки 10 000 репозиториев: как менялись мои проекты с 2022 года.";
 
 export const metadata: Metadata = {
   title,

@@ -140,7 +140,7 @@ export function Evolution() {
 
       <main className="mx-auto max-w-4xl px-4 pb-20 sm:px-6">
         <h1 className="mt-8 max-w-3xl text-balance text-4xl font-semibold leading-[1.08] tracking-tight sm:text-6xl">
-          {l("От бота в архиве до 10 000 репозиториев", "From a zipped-up bot to 10,000 repositories")}
+          {l("От бота в архиве до 10 000 репозиториев", "From a zipped-up bot to 10,000 repositories")}
         </h1>
         <p className="mt-5 max-w-xl text-[17px] leading-relaxed text-[var(--muted)]">
           {l(
