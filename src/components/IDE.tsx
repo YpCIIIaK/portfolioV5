@@ -14,7 +14,7 @@ import { Tour } from "./Tour";
 import { CopilotPanel } from "./CopilotPanel";
 import { AchievementToast } from "./AchievementToast";
 import { useSession } from "@/lib/session";
-import { HelpCircle, Sparkles } from "lucide-react";
+import { HelpCircle, Orbit, Sparkles } from "lucide-react";
 import { setDesign } from "@/lib/design";
 import { track } from "@/lib/track";
 
@@ -97,16 +97,25 @@ export function IDE({ initialFile }: { initialFile?: string }) {
       <CommandPalette />
       <Tour />
       <AchievementToast />
-      <button
-        onClick={() => {
-          track("✨ переключил на дизайн 6.0");
-          setDesign("v6");
-        }}
-        title="Design 6.0"
-        className="absolute bottom-7 right-14 z-40 flex h-9 items-center gap-1.5 rounded-full bg-gradient-to-r from-violet-600 to-sky-500 px-3 text-[12px] font-medium text-white shadow-lg transition hover:opacity-90"
-      >
-        <Sparkles size={15} /> 6.0
-      </button>
+      <div className="absolute bottom-7 right-14 z-40 flex items-center gap-2">
+        <a
+          href="/v7.html"
+          title="Design 7.0 · 3D"
+          className="hidden h-9 items-center gap-1.5 rounded-full bg-lime-300 px-3 text-[12px] font-semibold text-slate-950 shadow-lg transition hover:bg-lime-200 md:pointer-fine:flex"
+        >
+          <Orbit size={15} /> 7.0
+        </a>
+        <button
+          onClick={() => {
+            track("✨ переключил на дизайн 6.0");
+            setDesign("v6");
+          }}
+          title="Design 6.0"
+          className="flex h-9 items-center gap-1.5 rounded-full bg-gradient-to-r from-violet-600 to-sky-500 px-3 text-[12px] font-medium text-white shadow-lg transition hover:opacity-90"
+        >
+          <Sparkles size={15} /> 6.0
+        </button>
+      </div>
       <button
         onClick={() => setTour(true)}
         title="Запустить тур по сайту"
