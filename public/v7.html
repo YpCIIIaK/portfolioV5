@@ -1125,6 +1125,32 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
 #starUI .forward{position:absolute;bottom:5%;right:3%;display:flex;align-items:center;gap:16px;padding:12px 19px;background:#050916df;border:1px solid #d9fa99b0;font:bold 18px Arial,sans-serif}
 #starUI .forward span{color:#d8ff25;font:26px monospace}
 @media(max-width:700px){#starUI .forward{bottom:1%;font-size:15px;padding:6px 12px}#starUI article{bottom:8%;max-height:49%}#starUI article details p{font-size:15px}}
+#starUI article .photos{display:flex;gap:8px;margin:16px 0}
+#starUI article .photos button{flex:1;min-width:0;padding:3px;margin:0;background:#101826b0;border:1px solid #ffffff35;border-radius:8px}
+#starUI article .photos button:hover{border-color:#bdf8ff}
+#starUI .photos img{display:block;width:100%;height:clamp(80px,14vh,150px);object-fit:contain}
+#starUI article a{display:inline-block;color:#bbebff;margin:10px 18px 0 0}
+#shots{margin:auto;background:#081121;color:white;padding:8px;border:1px solid #ffffff36;border-radius:12px;pointer-events:auto}
+#shots::backdrop{background:#020613ef}
+#shots img{display:block;width:90vw;height:80vh;object-fit:contain}
+#shots div{display:flex;justify-content:center;align-items:center;gap:16px;font:15px monospace}
+#shots button{cursor:pointer;color:white;background:transparent;border:0;padding:8px 14px;font-size:24px}
+#shots button:hover{color:#bfff73}
+#starUI .finish{bottom:4%;right:3%;font-size:16px;color:#d4ff9a}
+#starUI article~.finish{bottom:15%}
+#starUI footer{pointer-events:none}
+#finale{position:absolute;inset:0;z-index:15;outline:none}
+#warp{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#summary5{position:absolute;top:53%;left:50%;transform:translate(-50%,-46%) scale(.88);opacity:0;transition:opacity .8s,transform 1s;display:grid;justify-items:center;gap:16px;width:100%}
+#finale.ready #summary5{transform:translate(-50%,-50%);opacity:1}
+#pass{width:min(94vw,112vh,960px);height:auto;border-radius:16px;border:1px solid #b8bcff77;box-shadow:0 0 100px #7574fb40}
+#tools5,#nav5{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap}
+#nav5{position:absolute;top:14px;left:3%}
+#finale a{color:#daf0ff;text-decoration:none;padding:10px}
+#hall #save5{background:#cdff92;color:#111a14}
+#msg5{color:#cdff92;min-height:20px}
+@media(max-width:950px){#starUI footer{display:none}#nav5{top:64px}#summary5{top:58%}#pass{max-width:90vh}}
+@media(prefers-reduced-motion:reduce){#summary5{transition:none}}
 </style>
 <button id="enterHall" hidden></button>
 <div id="hall" hidden><canvas id="sky"></canvas><div id="starUI"></div></div>
@@ -1133,7 +1159,31 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
 const hall=el('hall'),enter=el('enterHall'),sky=el('sky'),ui=el('starUI'),ctx=sky.getContext('2d'),tr=(ru,en)=>lang==='ru'?ru:en
 let i=0,inside=false,phone=false,level=-1,goal=-1,sys=0,sel=0,focus=0,flight=null,raf=0,w,h,unit,small,field,seed=373,mouseX=0,mouseY=0
 const rnd=()=>((seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296)
-const names=[['Repo Janitor','API Map','Hephaestus','ARGUS','Figma to Code'],['ALTAY','FORMA','VECTOR']]
+const jobs=[
+['Factum',['Сайт digital-агентства','Digital agency website'],['Дорабатывал страницы сайта и админку WordPress. Отдельно участвовал в доработке внутренних корпоративных сервисов.','Updated website pages and the WordPress admin panel. I also worked on internal company tools.'],'WordPress · PHP · JavaScript',['factum.agency'],['factum-desktop.png','factum.agency-m.jpg']],
+['RLP Group',['Сайт агропромышленной группы','Agribusiness group website'],['Полностью сверстал сайт по макетам и интегрировал его с WordPress. Настроил редактирование направлений и новостей через админку. Продолжил дорабатывать сайт после интеграции.','Built all responsive layouts from the designs and integrated them with WordPress. Set up editing for business areas and news in the admin panel and continued updating the site.'],'WordPress · ACF · PHP · JavaScript',['rlpgroup.kz'],['rlp-desktop.png','rlpgroup.kz-m.jpg']],
+['3D Dental',['Диагностические центры в Казахстане и Кыргызстане','Diagnostic centers in Kazakhstan and Kyrgyzstan'],['Дорабатывал обе версии сайта. Работал с выбором города и переходами между региональными страницами.','Updated both sites, including city selection and navigation between regional pages.'],'WordPress · PHP · JavaScript',['3ddental.kz','3ddental.kg'],['3ddental.kz.jpg','3ddental.kg.jpg']],
+['LiuGong',['Каталог спецтехники в Telegram','Equipment catalog in Telegram'],['Разрабатывал бота для выбора техники и отправки заявки менеджеру. В боте можно сменить страну и язык, посмотреть модели и фото. Администратор редактирует описание, характеристики и галерею прямо в Telegram.','Worked on a bot for browsing equipment and sending inquiries to managers. Users can switch countries and languages. Admins edit descriptions, specifications and photos in Telegram.'],'Python · aiogram · Telegram Bot API',[],['liu-1.png','liu-2.png','liu-3.png']],
+['AL Lombard',['Сайт сети ломбардов','Pawnshop network website'],['Интегрировал готовую вёрстку с WordPress и настроил управление контентом через админку. Часть страниц сверстал сам.','Integrated the layouts with WordPress and set up content editing in the admin panel. I also built part of the front end.'],'WordPress · PHP · ACF',['allombard.kz'],['allombard.kz.jpg','allombard.kz-m.jpg']]
+]
+const names=[['Repo Janitor','API Map','Hephaestus','ARGUS','Figma to Code'],jobs.map(j=>j[0])]
+const shots=()=>sys?jobs[sel][5]:[['janitor.jpg','repo-demo.jpg','repo-state.jpg'],['apimap-overview.png','apimap-tree.png']][sel]||[]
+const gallery=document.createElement('dialog')
+gallery.id='shots'
+gallery.innerHTML='<img><div><button>←</button><span></span><button>→</button><button>×</button></div>'
+hall.append(gallery)
+let slide=0
+function displaySlide(index){
+ const files=shots()
+ slide=(index+files.length)%files.length
+ const pic=gallery.querySelector('img')
+ pic.src='work/'+files[slide]
+ pic.alt=gallery.querySelector('span').textContent=names[sys][sel]+'　'+(slide+1)+' / '+files.length
+ gallery.querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-label',tr(['Назад','Далее','Закрыть'],['Previous','Next','Close'])[i]))
+ if(!gallery.open)gallery.showModal()
+}
+gallery.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>i===2?gallery.close():displaySlide(slide+(i?1:-1)))
+gallery.onclick=e=>{if(e.target===gallery)gallery.close()}
 const palette=[['#78efce','#237dac'],['#81ceff','#4051c0'],['#ffd57e','#ce412a'],['#e4aeff','#6638ac'],['#ff91b6','#bf4b80'],['#ffce7b','#ad5731'],['#ffe1ad','#cf8065'],['#91edff','#2754a1']]
 const descriptions=[
  ['28 сканеров проверяют код, зависимости и настройки CI. Отчёт показывает, где остались дубликаты, отключённые тесты и устаревшие пакеты, и выставляет оценку от A до F.','28 scanners check code, dependencies and CI settings. The report flags duplicates, skipped tests and outdated packages, then grades the repository from A to F.','TypeScript · Next.js · Vitest · GitHub Actions','У CLI, веб-приложения и GitHub Action общий движок. Отчёты доступны в JSON, Markdown и SARIF.','The CLI, web app and GitHub Action share a scanning engine. Reports support JSON, Markdown and SARIF.'],
@@ -1186,6 +1236,8 @@ const biomes=[
  ['#8b402e','#cd7249','#fab777','#ffebbb'],
  ['#151d65','#315ed7','#4bcbfb','#bbfff8']
 ]
+palette.push(['#ffbc53','#cd7020'],['#74bcff','#2749bb'])
+biomes.push(['#59210f','#bc5415','#ffb430','#ffe6ab'],['#0a1660','#2749bb','#74bcff','#bffaff'])
 function galaxy(g,x,y,r,angle,hue,flat){
  g.save();g.translate(x,y);g.rotate(angle);g.scale(r,r*flat);g.globalCompositeOperation='lighter'
  for(let n=0;n<2100;n++){
@@ -1243,7 +1295,7 @@ function surface(id,spin,r){
 }
 
 function planet(x,y,r,id,t){
- const P=biomes[id],light=P[3],ring=[1,4,6].includes(id),tilt=[-.24,.26,-.32,.14,-.48,.12,.43,-.2][id]
+ const P=biomes[id],light=P[3],ring=[1,4,6].includes(id),tilt=[-.24,.26,-.32,.14,-.48,.12,.43,-.2,.3,-.37][id]
  ctx.save();ctx.translate(x,y);ctx.rotate(tilt);ctx.scale(r,r)
  const disk=(x,y,r,col)=>{ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fillStyle=col;ctx.fill()}
  const line=(a,b,col,size)=>{ctx.beginPath();ctx.moveTo(...a);ctx.lineTo(...b);ctx.strokeStyle=col;ctx.lineWidth=size;ctx.stroke()}
@@ -1308,10 +1360,10 @@ function planet(x,y,r,id,t){
 const mix=(a,b,k)=>a+(b-a)*k
 function center(s){return small?[.5,s?.686:.327]:[s?.738:.262,.51]}
 function spot(s,j){
- if(s)return (small?[[.29,.28],[.7,.47],[.29,.7]]:[[.2,.36],[.5,.62],[.79,.36]])[j]
+
  return (small?[[.24,.25],[.75,.33],[.23,.5],[.74,.64],[.28,.77]]:[[.136,.47],[.315,.34],[.515,.665],[.69,.335],[.863,.56]])[j]
 }
-function radius(s,j){return unit*(small?.88:1.06)*([.067,.074,.097,.061,.056,.098,.081,.07][s*5+j])}
+function radius(s,j){return unit*(small?.88:1.06)*([.067,.074,.097,.061,.056,.098,.081,.07,.065,.064][s*5+j])}
 function universe(t){
  const z=Math.max(0,level),zoom=1+z*.19,ax=mouseX*unit*.008,ay=mouseY*unit*.008
  ctx.save();ctx.imageSmoothingEnabled=true
@@ -1348,12 +1400,12 @@ function universe(t){
  ctx.fillStyle=s?'#fff4cd':'#d6faff';ctx.beginPath();ctx.arc(0,0,r*(.17+.007*Math.sin(t*2)),0,7);ctx.fill()
  ctx.fillStyle=tint+'77';ctx.fillRect(-r*1.42,-.5,r*1.23,1);ctx.fillRect(r*.19,-.5,r*1.23,1);ctx.restore()
  for(let j=0;j<names[s].length;j++){
- const a=R*(.43+j*(s?.35:.205)),b=a*(s?.54:.48)
+ const a=R*(.43+j*.205),b=a*(s?.54:.48)
  ctx.globalAlpha=(1-q)*(active?1:1-k)
  ellipse(x,y,mix(a,w*(.23+j*.08),k),mix(b,h*(.18+j*.047),k),tilt,tint+'48')
  }
  for(let j=0;j<names[s].length;j++){
- const id=s*5+j,a=R*(.43+j*(s?.35:.205)),b=a*(s?.54:.48),ang=t*(.14-j*.013)+j*2.39+s*1.4
+ const id=s*5+j,a=R*(.43+j*.205),b=a*(s?.54:.48),ang=t*(.14-j*.013)+j*2.39+s*1.4
  const dx=a*Math.cos(ang),dy=b*Math.sin(ang),[fx,fy]=spot(s,j)
  let X=mix(x+dx*Math.cos(tilt)-dy*Math.sin(tilt),w*fx,k),Y=mix(y+dx*Math.sin(tilt)+dy*Math.cos(tilt),h*fy,k)
  const chosen=active&&j===sel
@@ -1379,7 +1431,7 @@ function buildSpace(){
  view.id='cosmos';view.style.cssText='position:absolute;inset:0;width:100%;height:100%;pointer-events:none;image-rendering:auto'
  hall.insertBefore(view,ui)
  const centers=[new V(-18,1.7,0),new V(18,-1.7,-6)],suns=[],bodies=[[],[]],rocks=[],materials={},sats=[]
- const layouts=[[[-10,.25,-1,1.07],[-5.1,2.95,1,1.14],[.45,-3.72,2,1.28],[5.3,2.75,-1.8,1.08],[10,-.4,0,1]], [[-8,1.6,0,1.54],[.8,-3.8,1,1.25],[8,2,-2,1.41]]]
+ const layouts=[[[-10,.25,-1,1.07],[-5.1,2.95,1,1.14],[.45,-3.72,2,1.28],[5.3,2.75,-1.8,1.08],[10,-.4,0,1]], [[-10,.25,-1,1.07],[-5.1,2.95,1,1.14],[.45,-3.72,2,1.28],[5.3,2.75,-1.8,1.08],[10,-.4,0,1]]]
  const up=new V(0,1,0),sphere=new T.SphereGeometry(1,96,64),box=new T.BoxGeometry(),cone=new T.ConeGeometry(.5,1,6),dot=new T.IcosahedronGeometry(1,0)
  function basic(c){return materials[c]??=new T.MeshBasicMaterial({color:c})}
  function mesh(parent,geo,mat,x=0,y=0,z=0){
@@ -1429,7 +1481,7 @@ function buildSpace(){
  }
  const data=new T.DataTexture(new Uint8Array(pixels.buffer),1024,512);data.generateMipmaps=true;data.minFilter=T.LinearMipmapLinearFilter;data.magFilter=T.LinearFilter;data.colorSpace=T.SRGBColorSpace;data.needsUpdate=true
  const body=mesh(anchor,sphere,new T.MeshStandardMaterial({map:data,roughness:.88,emissiveMap:data,emissive:0xffffff,emissiveIntensity:id===2?.55:.16}))
- enhance(id,body.material);body.scale.setScalar(r);body.rotation.z=[-.27,.24,-.32,.1,-.53,.12,.47,-.23][id]
+ enhance(id,body.material);body.scale.setScalar(r);body.rotation.z=[-.27,.24,-.32,.1,-.53,.12,.47,-.23,.28,-.31][id]
  const details=new T.Group();body.add(details)
  const points=[]
  for(let n=0;n<36;n++){
@@ -1699,11 +1751,113 @@ function rupture(entry){
  ctx.restore()
  return split?aperture:null
 }
+const end=document.createElement('section')
+end.id='finale'
+end.hidden=true
+end.tabIndex=-1
+end.innerHTML='<canvas id="warp"></canvas><div id="summary5"><canvas id="pass"></canvas><div id="tools5"></div><output id="msg5" aria-live="polite"></output></div><div id="nav5"></div>'
+hall.append(end)
+const pass=el('pass'),warp=el('warp'),brush=warp.getContext('2d')
+let started=0,animation=0,finished=false,photo
+const warpStars=Array.from({length:1150},()=>[Math.random()*6.283,Math.random(),Math.random()])
+function paint5(){
+ const g=pass.getContext('2d')
+ pass.width=1440;pass.height=868
+ const bg=g.createRadialGradient(1300,40,10,1150,200,1200)
+ bg.addColorStop(0,'#453458');bg.addColorStop(.52,'#151932');bg.addColorStop(1,'#090e1c')
+ g.fillStyle=bg;g.fillRect(0,0,1440,868)
+ for(const [a,b,c] of warpStars){g.fillStyle='rgba(215,228,255,'+(c*.42)+')';g.fillRect(a*230,b*868,2,2)}
+ g.save();g.translate(1190,246);g.rotate(-.45)
+ for(let j=0;j<8;j++){g.beginPath();g.ellipse(0,0,138+j*26,135-j*10,0,0,7);g.strokeStyle='#efbfff55';g.lineWidth=2;g.stroke()}
+ const orb=g.createRadialGradient(-55,-80,0,0,0,127)
+ ;['#fff6cd','#ff9968','#9f4a77','#2c1b43','#100e22'].forEach((v,i)=>orb.addColorStop(i/4,v))
+ g.fillStyle=orb;g.beginPath();g.arc(0,0,127,0,7);g.fill()
+ g.beginPath();g.ellipse(0,0,269,65,0,0,Math.PI);g.strokeStyle='#ffe1bb';g.lineWidth=5;g.stroke()
+ g.restore()
+ function label(s,y,size,color='#f1f5ff',x=74,bold=false){
+ g.fillStyle=color;g.font=(bold?'bold ':'')+size+'px '+(size>=36?'Arial':'Consolas, monospace');g.fillText(s,x,y,1350-x)}
+ const lime='#cdff92',ice='#a8bcef'
+ label('05    /    '+tr('ПРОФИЛЬ','PROFILE')+'       +       '+tr('АСТАНА, KZ','ASTANA, KZ'),85,28,lime)
+ label('Vladimir',220,112,undefined,70,true);label('/ YpCIIIaK',211,38,ice,565)
+ label('Frontend / Fullstack Developer',291,49,undefined,74,true)
+ label(tr('2+ года коммерческого опыта','2+ years of professional experience'),357,36,lime)
+ label(tr('В Factum разрабатываю сайты от вёрстки до админки WordPress.','At Factum I build websites from layouts to the WordPress admin panel.'),456,32)
+ label(tr('Также делаю Telegram-ботов, расширения и инструменты для разработки.','I also build Telegram bots, browser extensions and developer tools.'),507,32)
+ label('React   /   TypeScript   /   Next.js   /   PHP   /   Python   /   PostgreSQL',585,28,ice)
+ g.fillStyle='#ffffff42';g.fillRect(74,637,1292,2)
+ label(tr('ЛИЧНЫЕ ПРОЕКТЫ','PERSONAL PROJECTS'),698,25,ice)
+ label('Repo Janitor    ·    API Map    ·    Hephaestus    ·    ARGUS    ·    Figma to Code',749,28)
+ label('ypciiiak.online',819,31,lime);label('github.com/YpCIIIaK',819,29,undefined,1010)
+ photo=new File([Uint8Array.from(atob(pass.toDataURL().split(',')[1]),x=>x.charCodeAt(0))],'Vladimir-'+lang+'.png',{type:'image/png'})
+ el('tools5').innerHTML='<button id="save5">↓ '+tr('Карточка PNG','Card PNG')+'</button><button id="share5">'+tr('Поделиться','Share')+' ↗</button><a download="Vladimir-CV-'+lang+'.pdf" href="'+pdfs[lang]+'">↓ '+tr('Резюме PDF','CV PDF')+'</a>'
+ el('nav5').innerHTML='<button id="prev5">← '+tr('Назад','Back')+'</button><button id="home5">'+tr('В начало','Start over')+'</button><a href="/?design=ide">'+tr('Обычный вид','Classic view')+' ↗</a>'
+ el('msg5').textContent=''
+ el('prev5').onclick=()=>leave5(false)
+ el('home5').onclick=()=>leave5(true)
+ el('save5').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(photo);a.download=photo.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}
+ el('share5').onclick=async()=>{
+ try{
+ if(navigator.canShare?.({files:[photo]})){await navigator.share({files:[photo]});return}
+ await navigator.clipboard.write([new ClipboardItem({'image/png':photo})])
+ el('msg5').textContent=tr('Карточка скопирована. Вставь её в чат.','Card copied. Paste it into a chat.')
+ }catch(e){if(e.name!=='AbortError'){el('save5').click();el('msg5').textContent=tr('Отправка недоступна. Прикрепи скачанный PNG.','Sharing unavailable. Attach the downloaded PNG.')}}
+ }
+}
+function draw5(now){
+ const k=Math.min(1,(now-started)/4200),t=runtime.motion.matches||finished?1:Math.max(0,k)
+ const W=warp.width,H=warp.height,S=Math.min(W,H),r=S*(.028+.14*t+1.48*t**8)
+ const g=brush
+ g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,W,H)
+ g.fillStyle='rgba(3,4,14,'+Math.min(1,t*2.2)+')';g.fillRect(0,0,W,H)
+ g.translate(W/2,H/2);g.rotate(-.22+t*t*.32)
+ g.globalAlpha=Math.min(1,t*5)
+ for(const [a,b,c] of warpStars){
+ const z=(b+12-.18*t-6*t**4)%1
+ const d=S*.11/(z+.045),len=1+d*(.006+t**3*.76)*c
+ const angle=a+.11*r/d
+ g.strokeStyle=c>.72?'#ffe0b7':'#a6bfff';g.globalAlpha=Math.min(1,t*6)*c*.85
+ g.beginPath();g.moveTo(d*Math.cos(angle),d*Math.sin(angle));g.lineTo((d+len)*Math.cos(a+.11*r/(d+len)),(d+len)*Math.sin(a+.11*r/(d+len)));g.stroke()
+ }
+ g.globalAlpha=Math.min(1,t*5)
+ const glow=g.createRadialGradient(0,0,r*.9,0,0,r*4)
+ glow.addColorStop(0,'#ffedbe');glow.addColorStop(.07,'#ff944b99');glow.addColorStop(.3,'#ad4d8766');glow.addColorStop(1,'#43189300')
+ g.fillStyle=glow;g.fillRect(-4*r,-4*r,8*r,8*r)
+ g.globalCompositeOperation='lighter'
+ for(let i=0;i<135;i++){
+ const f=i/135,R=r*(1.29+f*3.8),a=i*7.13+t*(9-5*f)
+ g.strokeStyle=i%4?'rgba(255,138,68,'+(.5*(1-f))+')':'#ffecd797'
+ g.lineWidth=r*(.006+.025*f)
+ g.beginPath();g.ellipse(0,0,R,R*.145,0,a,a+1.65);g.stroke()
+ g.beginPath();g.ellipse(0,0,r*(1.03+.75*f),r*(1+.32*f),0,a,a+.65);g.stroke()
+ }
+ g.globalCompositeOperation='source-over';g.fillStyle='#02020a';g.beginPath();g.arc(0,0,r,0,7);g.fill()
+ g.strokeStyle='#fff4ce';g.lineWidth=.013*r;g.stroke()
+ g.globalAlpha=1
+ if(t<1)animation=requestAnimationFrame(draw5)
+ else{finished=true;end.classList.add('ready');el('summary5').inert=false}
+}
+function size5(){
+ const scale=Math.min(devicePixelRatio,1600/innerWidth)
+ warp.width=innerWidth*scale;warp.height=innerHeight*scale
+ if(finished)draw5(performance.now())
+}
+function enter5(){
+ if(flight||!end.hidden)return
+ finished=false;ui.inert=true;ui.style.opacity=0;end.hidden=false;end.focus();el('summary5').inert=true
+ paint5();size5();started=performance.now();animation=requestAnimationFrame(draw5)
+}
+function leave5(home){
+ cancelAnimationFrame(animation);end.hidden=true;end.classList.remove('ready');ui.inert=false;ui.style.opacity=1
+ if(home){level=goal=-1;hall.hidden=true;poseKey='';navigate(-2,true);sync();runtime.schedule();startBtn.focus()}
+ else{hall.focus();wake()}
+}
+window.addEventListener('resize',()=>{if(!end.hidden)size5()})
+
 function frame(ms){
  raf=0
- if(hall.hidden||document.hidden)return
+ if(hall.hidden||document.hidden||!end.hidden)return
  if(flight){
- const k=runtime.motion.matches?1:Math.min(1,(ms-flight.at)/flight.duration)
+ const k=runtime.motion.matches?1:Math.max(0,Math.min(1,(ms-flight.at)/flight.duration))
   level=mix(flight.from,goal,ease(k))
  if(flight.previous!==undefined){
  flight.progress=ease(k)
@@ -1736,7 +1890,7 @@ function go(dest){
  flight={from:level,at:performance.now(),duration:Math.min(level,dest)<0?3350:1750}
  wake()
 }
-function sync(){enter.hidden=current!==2||!!dir||!hall.hidden;enter.textContent=tr('ПРОЕКТЫ →','PROJECTS →');if(!hall.hidden&&!flight)render()}
+function sync(){if(!end.hidden){paint5();return}enter.hidden=current!==2||!!dir||!hall.hidden;enter.textContent=tr('ПРОЕКТЫ →','PROJECTS →');if(!hall.hidden&&!flight)render()}
 function show(){if(!hall.hidden)return;ruptureShape=makeRupture();hall.hidden=false;enter.hidden=true;hall.tabIndex=-1;hall.focus({preventScroll:true});resize();focus=sys=sel=0;if(space3d===undefined){space3d=buildSpace();if(space3d){space3d.view.style.visibility='hidden';space3d.draw(runtime.motion.matches?0:performance.now()/1000)}}go(0)}
 function back(){if(flight)return;focus=level===2?sel:sys;go(level-1)}
 function select(n){
@@ -1817,27 +1971,31 @@ function render(){
  let [x,y]=level?spot(sys,n):center(n)
  const size=level?radius(sys,n)*2.6:unit*(small?.46:.38)
  const tint=level?palette[sys*5+n][0]:n?'#ffbd80':'#96ecff'
- html+='<button data-pick="'+n+'" class="pick '+(level?'':'system ')+(focus===n?'chosen':'')+'" style="--x:'+100*x+'vw;--tint:'+tint+';left:'+100*x+'%;top:'+100*y+'%;width:'+(level?size/w*100:small?89:Math.min(46,unit/w*70))+'%;height:'+(level?size/h*100:small?Math.min(31,unit/h*52):42)+'%"><span class="tag">'+(level?'':'<small>0'+(n+1)+'　/　'+names[n].length+tr(n?' ПЛАНЕТЫ':' ПЛАНЕТ',' PLANETS')+'</small>')+name+(level?'<span class="brief">'+tr(...briefs[sys*5+n])+'</span>':'')+'</span></button>'
+ html+='<button data-pick="'+n+'" class="pick '+(level?'':'system ')+(focus===n?'chosen':'')+'" style="--x:'+100*x+'vw;--tint:'+tint+';left:'+100*x+'%;top:'+100*y+'%;width:'+(level?size/w*100:small?89:Math.min(46,unit/w*70))+'%;height:'+(level?size/h*100:small?Math.min(31,unit/h*52):42)+'%"><span class="tag">'+(level?'':'<small>0'+(n+1)+'　/　'+names[n].length+tr(' ПЛАНЕТ',' PLANETS')+'</small>')+name+(level?'<span class="brief">'+tr(...(sys?jobs[n][1]:briefs[n]))+'</span>':'')+'</span></button>'
  })
  html+='<footer>'+tr('← →　выбор　　　 Enter　приблизить　　　 Esc　назад','← →　select　　　 Enter　zoom in　　　 Esc　back')+'</footer>'
  }else{
  html+='<article><small>'+title(sys).toUpperCase()+'　/　0'+(sel+1)+'</small><h1>'+names[sys][sel]+'</h1>'
  if(!sys){let d=descriptions[sel];html+=(sel===0?'<strong class="bench">'+tr('≈20 000 репозиториев в бенчмарке','≈20,000 repositories in the benchmark')+'</strong>':'')+'<p>'+tr(d[0],d[1])+'</p><strong>'+d[2]+'</strong><details><summary>'+tr('Как устроено','How it works')+'</summary>'+guideText()+'</details>'}
  else{
- const cat=tr(['Туры по Алтаю','Каталог мебели','IT-конференция'],['Altai tours','Furniture catalog','Tech conference'])[sel]
- html+='<strong>'+tr('ДЕМО · Вымышленный сайт','DEMO · Fictional site')+'</strong>'+art(names[1][sel],cat)+'<button data-action="page">'+(inside?tr('Главная','Home'):tr('Раздел','Section'))+'</button><button data-action="mobile">'+(phone?tr('На ПК','Desktop'):tr('На телефоне','Mobile'))+'</button><p>'+tr(['Разработка по макету Figma. Страницы туров, форма заявки, управление ценами и датами в админке.','Фронтенд в команде. Фильтры по размеру и материалу, выбор цвета и галерея товара.','Поддержка сайта. Мобильная вёрстка, расписание и поиск докладов.'],['Built tour pages from Figma, an inquiry form and editable prices and dates in the CMS.','Team frontend work. Size and material filters, color picker and product gallery.','Site maintenance. Mobile layouts, schedule and talk search.'])[sel]+'</p><strong>'+['WordPress · PHP · ACF · JS','React · TypeScript · SCSS','HTML · CSS · JavaScript'][sel]+'</strong>'
+ const job=jobs[sel]
+ html+='<p>'+tr(...job[2])+'</p><strong>'+job[3]+'</strong><div>'+job[4].map(host=>'<a href="https://'+host+'/" target="_blank" rel="noopener noreferrer">'+host+' ↗</a>').join('')+'</div>'
+
  }
+ if(shots().length)html+='<div class="photos">'+shots().map((file,k)=>'<button data-slide="'+k+'"><img src="work/'+file+'" alt="'+tr('Открыть снимок','View screenshot')+' '+(k+1)+'"></button>').join('')+'</div>'
  html+='<button data-action="back">← '+tr('Все планеты','All planets')+'</button></article><button class="forward" data-action="next">'+names[sys][(sel+1)%names[sys].length]+'<span>→</span></button>'
  }
+ html+='<button class="forward finish" data-action="finish">'+tr('Резюме','Overview')+' <span>→</span></button>'
  ui.innerHTML=html
 }
 ui.onclick=e=>{
  const b=e.target.closest('button');if(!b||flight)return
+ if(b.dataset.action==='finish')return enter5()
  if(b.dataset.pick!==undefined)return select(+b.dataset.pick)
  if(b.dataset.action==='next')return neighbor(1)
  if(b.dataset.action==='back')return back()
- if(b.dataset.action==='page')inside=!inside
- if(b.dataset.action==='mobile')phone=!phone
+ if(b.dataset.slide!==undefined)return displaySlide(+b.dataset.slide)
+
  render()
 }
 function mark(n,peek=false){focus=n;ui.querySelectorAll('[data-pick]').forEach(b=>b.classList.toggle('peek',peek&&+b.dataset.pick===n));ui.querySelectorAll('[data-pick]').forEach(b=>b.classList.toggle('chosen',+b.dataset.pick===focus));wake()}
@@ -1859,6 +2017,8 @@ new MutationObserver(sync).observe(document.documentElement,{attributes:true,att
 window.addEventListener('resize',()=>{resize();wake()})
 document.addEventListener('visibilitychange',wake)
 window.addEventListener('keydown',e=>{
+ if(!end.hidden){e.stopImmediatePropagation();if(e.key==='Escape'){e.preventDefault();leave5(false)}else if(e.key==='Enter'&&!finished&&!e.target.closest('button,a')){e.preventDefault();started=-9999}return}
+ if(gallery.open){e.stopImmediatePropagation();if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();displaySlide(slide+(e.key==='ArrowLeft'?-1:1))}return}
  if(el('route')?.open)return
  if(hall.hidden){if(current===2&&!dir&&!e.repeat&&(e.key==='ArrowRight'||(e.key==='Enter'&&!e.target.closest('button,a,summary,input,select,textarea')))){e.preventDefault();e.stopImmediatePropagation();show()}return}
  e.stopImmediatePropagation()
@@ -1872,50 +2032,11 @@ window.addEventListener('keydown',e=>{
  if(e.key==='Enter'&&!e.target.closest('button,a')){e.preventDefault();select(focus)}
 },true)
 sync()
-if(location.hash==='#projects'){navigate(1,true);navigate(1,true);show()}
-function art(name,category){
- const w=phone?300:800,h=phone?565:450
- let s='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+w+' '+h+'">'
- const rect=(x,y,a,b,c)=>s+='<rect x="'+x+'" y="'+y+'" width="'+a+'" height="'+b+'" fill="'+c+'"/>'
- const txt=(x,y,z,t,c='white')=>s+='<text x="'+x+'" y="'+y+'" font-family="Arial" font-weight="bold" font-size="'+z+'" fill="'+c+'">'+t+'</text>'
- const circle=(x,y,r,c)=>s+='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>'
- const ink=['white','#442a23','#dcf7ff'][i]
- rect(0,0,w,h,['#5293ae','#efe5d5','#101529'][i])
- if(!i){
- circle(w*.74,140,68,'#ffe7ac')
- for(let k=0;k<3;k++)for(let x=0;x<w;x+=4){
- let v=Math.round((h*.48+k*65+Math.sin(x*.015+k)*48+Math.cos(x*.038)*16+Math.sin(x*31)*6)/4)*4
- rect(x,v,4,h,['#aecfd2','#39677b','#153d47'][k])
- if(!k)rect(x,v,4,14+10*Math.sin(x*.1),'#ecf5e9')
- }
- for(let x=0;x<w;x+=9){let r=12+Math.sin(x)*11;for(let j=0;j<r;j++)rect(x-j*.36,h-45-r+j,j*.72+1,11,'#092f38');rect(x-6,h-40,12,44,'#092f38')}
- }else if(i===1){
- const x=phone?46:474,y=phone?304:126
- circle(x+101,y+88,139,'#dfc7ad')
- for(let a of [18,179])rect(x+a,y+132,10,106,'#493424')
- rect(x+8,y,194,138,'#a74f2d');rect(x+16,y+7,178,123,'#cb7046');rect(x-8,y+127,226,65,'#873e29');rect(x-8,y+127,226,39,'#db8652')
- for(let a of [-18,192])rect(x+a,y+90,30,100,'#ab5433')
- }else{
- for(let k=0;k<30;k++)s+='<ellipse cx="'+(w*.79-k*2)+'" cy="'+(phone?400:227)+'" rx="148" ry="'+(35+k*3)+'" transform="rotate('+k*5+' '+w*.79+' '+(phone?400:227)+')" fill="none" stroke="#94acff"/>'
- }
- txt(24,36,18,name,ink);txt(w-53,36,19,'☰',ink)
- if(inside){
- rect(0,64,w,h,'#f8f8f3');txt(22,112,25,category,'#172e38')
- for(let j=0;j<3;j++){
- let x=phone?22:22+j*257,y=phone?144+j*129:142,b=phone?94:238
- rect(x,y,b,phone?102:181,['#a9cbd3','#e0b997','#29345b'][i])
- circle(x+b*.5,y+(phone?48:89),b*.17,['#fff5cf','#bb6335','#9bc3ff'][i])
- txt(phone?133:x,phone?y+54:358,17,['01','02','03'][j]+'  /  '+name,'#162c36')
- }
- }else{
- txt(23,phone?136:171,14,category,ink)
- txt(19,phone?196:251,phone?47:79,name,ink)
- rect(24,phone?226:294,146,43,i===1?'#462e25':'#e9ff91');txt(42,phone?253:321,14,tr('Смотреть  →','Explore  →'),i===1?'white':'#162c36')
- }
- return s+'</svg>'
-}
+if(location.hash==='#projects'){navigate(1,true);navigate(1,true);show();flight.at=-10000}
 })()
 </script>
+
+
 
 
 
