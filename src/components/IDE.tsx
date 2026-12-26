@@ -99,7 +99,7 @@ export function IDE({ initialFile }: { initialFile?: string }) {
       <AchievementToast />
       <div className="absolute bottom-7 right-14 z-40 flex items-center gap-2">
         <a
-          href="/v7.html"
+          href="/v7"
           title="Design 7.0 · 3D"
           className="hidden h-9 items-center gap-1.5 rounded-full bg-lime-300 px-3 text-[12px] font-semibold text-slate-950 shadow-lg transition hover:bg-lime-200 md:pointer-fine:flex"
         >

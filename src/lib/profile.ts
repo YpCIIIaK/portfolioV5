@@ -45,6 +45,7 @@ export const EXPERIENCE = [
     id: "experience/factum.md", title: "Factum · Frontend / WordPress Developer",
     period: text("2026 — настоящее время · клиентские проекты", "2026 — present · client work"),
     points: [
+      text("Участвовал в 21 проекте. Среди них RLP Group, 3D Dental, LiuGong и AL Lombard.", "Contributed to 21 projects including RLP Group, 3D Dental, LiuGong and AL Lombard."),
       text("Разрабатываю и поддерживаю корпоративные сайты, интернет-магазины и лендинги. Верстаю по макетам Figma, дорабатываю страницы и исправляю ошибки.", "I build and maintain corporate websites, online stores and landing pages from Figma designs."),
       text("Разрабатываю темы и плагины WordPress. Настраиваю типы записей и поля ACF, чтобы редакторы могли менять контент через админ-панель.", "I develop WordPress themes and plugins with custom post types and ACF fields for editors."),
       text("Для сайта агентства доработал раздел проектов и настроил синхронизацию кейсов между региональными сайтами через Factum Sync в WordPress Multisite.", "I updated the agency’s project pages and synchronized case studies across regional sites using Factum Sync on WordPress Multisite."),
@@ -53,7 +54,7 @@ export const EXPERIENCE = [
     ],
   },
   {
-    id: "experience/hr-search-platform.md", title: "HR-tech · Full-Stack Intern",
+    id: "experience/hr-search-platform.md", title: "Hyranse · Full-Stack Intern",
     period: text("Стажировка · React / NestJS / OpenSearch", "Internship · React / NestJS / OpenSearch"),
     points: [
       text("Разработал фильтры поиска на React и Redux Toolkit. Сохранял параметры в URL и проверял их через Zod. Для расчёта стажа объединил пересекающиеся периоды работы.", "I developed React and Redux Toolkit search filters with URL state, Zod validation and overlap-aware experience calculation."),
@@ -91,22 +92,23 @@ export const EXPERIENCE = [
 export const PROJECTS = [
   {
     id: "projects/repo-janitor.ts", title: "Repo Janitor", language: "TypeScript",
-    summary: text("Сервис здоровья репозитория: 27 проверок в шести группах (безопасность, зависимости, CI, документация, «гниение», лишний код), оценка A–F и план исправлений по приоритету с доказательствами. Веб-скан, CLI и GitHub Action работают на одном движке.", "Repository health service: 27 checks in six families (security, dependencies, CI, docs, decay, code weight), an A–F grade and a prioritized fix plan with evidence. The web scan, CLI and GitHub Action share one engine."),
+    summary: text("Анализатор технического долга для CLI, веба и GitHub Actions. Одна из проверок находит расхождения между переменными в коде и .env.example.", "A technical debt scanner for the CLI, web and GitHub Actions. One check compares the environment variables the code reads with those documented in .env.example."),
     points: [
-      text("Поиск секретов, уязвимых и заброшенных зависимостей, мёртвого кода и стареющих TODO. Публичное сканирование без аккаунта.", "Finds secrets, vulnerable and abandoned dependencies, dead code and aging TODOs. Public scans require no account."),
-      text("GitHub Action валит сборку ниже заданной оценки, выгружает SARIF во вкладку Security, пишет разбор в PR и обновляет бейдж. CLI через npx repo-anti-rot. AI-рекомендации через OpenRouter по согласию пользователя.", "The GitHub Action fails the build below a chosen grade, uploads SARIF to the Security tab, comments a breakdown on the PR and keeps a badge current. CLI via npx repo-anti-rot. Opt-in AI recommendations via OpenRouter."),
-      text("pnpm-монорепозиторий и 1600+ unit-тестов на Vitest. Ложные срабатывания — это баги: каждое закрывается регрессионным тестом.", "pnpm monorepo with 1600+ Vitest unit tests. False positives are bugs: each one gets a regression test."),
+      text("Провёл бенчмарк на 19 951 открытом репозитории. CLI, веб-приложение и GitHub Action используют общий движок.", "Benchmarked 19,951 open-source repositories. The CLI, web app and GitHub Action share a scanning engine."),
+      text("Сканер разбирает JavaScript и TypeScript через Babel и обходит дерево синтаксиса. Он различает доступ через точку, ключ в скобках и деструктуризацию со значением по умолчанию.", "The scanner walks the Babel syntax tree for JavaScript and TypeScript. It recognizes dot notation, bracket notation and destructuring with defaults."),
+      text("Если разработчик добавил const { API_URL } = process.env и забыл обновить пример конфигурации, проверка укажет на пропуск. Та же строка в комментарии не считается использованием. Отчёт можно вывести в pull request или экспортировать в SARIF.", "If a developer adds const { API_URL } = process.env but forgets the sample config, the check flags the missing key. The same text in a comment is ignored. Reports can go to a pull request or be exported as SARIF."),
     ],
     tech: ["TypeScript", "Next.js", "Tailwind", "shadcn/ui", "SARIF", "Vitest", "OpenRouter"],
     repo: "repo-janitor", demo: "https://repo-janitor.app",
   },
   {
     id: "projects/api-map.md", title: "API Map", language: "Markdown",
-    summary: text("Расширение для Chrome и Edge. Группирует запросы по маршрутам API и показывает изменения в структуре ответов.", "A Chrome and Edge extension that groups requests by API route and tracks response structure changes."),
+    summary: text("Расширение DevTools собирает запросы в дерево API. Оно объединяет похожие адреса и показывает, где в следующих запросах встречаются значения из ответа.", "A DevTools extension that groups requests into an API tree and shows where response values reappear in later requests."),
     points: [
-      text("В истории ответов можно увидеть, какие поля появились, исчезли или поменяли тип.", "Response history shows which fields were added, removed or changed type."),
+      text("Расширение группирует пути по хосту и сегментам. Для текстовых идентификаторов оно ждёт, пока под одним родительским путём накопится несколько разных значений. Обозначения версий вроде v1 оставляет отдельными.", "The extension groups paths by host and segment. It waits for several distinct slug-like values under a common parent before collapsing them. Version labels such as v1 stay separate."),
+      text("Из общей ветки можно открыть конкретный запрос и сравнить поля ответа. Для дальнейшей работы доступны HAR с трафиком и описание API в OpenAPI.", "Open an individual request from a grouped branch and compare response fields. Export a HAR recording or an OpenAPI description for further work."),
     ],
-    tech: ["Chrome", "Edge", "JSON", "NDJSON", "CBOR", "MessagePack"],
+    tech: ["JavaScript", "Manifest V3", "IndexedDB", "Chrome", "Edge", "JSON", "NDJSON", "CBOR", "MessagePack"],
     repo: "all-repo/tree/claude/stoic-feynman-ok4tq4/apimap-ext",
   },
   {
@@ -121,11 +123,10 @@ export const PROJECTS = [
   },
   {
     id: "projects/hephaestus.ts", title: "Hephaestus · Multi-Agent LLM Arena", language: "TypeScript",
-    summary: text("Мультиагентная LLM-среда: чат сразу с несколькими моделями и визуальный конструктор DAG-пайплайнов из агентов — классификатор, аналитик, исследователь, синтезатор.", "Multi-agent LLM workspace: chat with several models at once and a visual builder for DAG pipelines of agents — classifier, analyst, researcher, synthesizer."),
+    summary: text("Редактор пайплайнов ИИ-агентов. После правки одного шага можно перезапустить его и зависимые узлы, сохранив результаты остальных веток.", "An AI agent workflow editor. After editing one step, rerun it and its dependents while keeping results from unrelated branches."),
     points: [
-      text("19 пресетов агентов и локальные модели через Ollama; fallback-цепочка моделей при таймауте или ошибке; dry run пайплайна.", "19 agent presets and local models via Ollama; a model fallback chain on timeout or error; pipeline dry run."),
-      text("RAG на BM25, учёт токенов и стоимости с Waterfall / Gantt-графиками, skills в формате SKILL.md и Telegram-бот.", "BM25 RAG, token and cost tracking with Waterfall / Gantt charts, SKILL.md skills and a Telegram bot."),
-      text("В публичном репозитории — ранняя версия.", "The public repo holds an earlier version."),
+      text("Движок проходит по исходящим связям от выбранных узлов. Для остальных узлов он берёт завершённые или пропущенные шаги из предыдущего запуска и помечает их как переиспользованные.", "The engine follows outgoing edges from the selected nodes. Outside that set, completed or skipped steps from the previous run are marked as reused."),
+      text("Например, две модели независимо готовят текст и таблицу, а третья собирает отчёт. После правки инструкции для таблицы заново выполняются генерация таблицы и сборка отчёта. Готовый текст сохраняется.", "Suppose two models independently produce text and a table, then a third assembles the report. Editing the table prompt reruns the table and report steps while preserving the text."),
     ],
     tech: ["Next.js 16", "React 19", "TypeScript", "Zustand", "OpenRouter", "Ollama"], repo: "Hephaestus",
   },
@@ -164,12 +165,10 @@ export const PROJECTS = [
   },
   {
     id: "projects/argus.ts", title: "ARGUS · Discord AI agents", language: "TypeScript",
-    summary: text("Один Discord-бот с пятью ИИ-агентами (программист, инженер, исследователь, креативщик и координатор) и встроенным Bounty Monitor. Маршрутизация сообщений, совместные обсуждения и история в PostgreSQL / Supabase.", "One Discord bot with five AI agents (programmer, engineer, researcher, creative and coordinator) and a built-in Bounty Monitor. Message routing, collaborative discussions and history in PostgreSQL / Supabase."),
+    summary: text("Discord-бот с пятью ИИ-агентами. Участники могут делегировать друг другу задачи, а история поручений хранится отдельно для каждого канала.", "A Discord bot with five AI agents. Agents can delegate work to one another, with a separate task history for each channel."),
     points: [
-      text("OpenRouter и Claude Code как провайдеры; отдельные каналы, контекст и настройки моделей для каждого агента.", "OpenRouter and Claude Code providers; individual channels, context and model settings for each agent."),
-      text("Передача подзадач между агентами с сохранением состояния и защитой от циклов. Поиск в интернете и создание файлов через инструменты.", "Delegated subtasks with persisted state and loop protection. Web search and file creation through tools."),
-      text("Bounty Monitor внутри бота: ежедневный скан Cantina, Immunefi, Sherlock, Code4rena, HackenProof и RSS, дифф new / changed / removed со снапшотом в Upstash Redis и ранжированный AI-дайджест в Discord. Сбой одного источника не останавливает остальные.", "Built-in Bounty Monitor: a daily scan of Cantina, Immunefi, Sherlock, Code4rena, HackenProof and RSS, new / changed / removed diffs against an Upstash Redis snapshot and a ranked AI digest in Discord. One failing source never stops the rest."),
-      text("Дедупликация Discord-событий, сохраняемые лимиты и health-check Discord / БД. Развёртывание на Render.", "Discord event deduplication, persistent limits and Discord / database health checks. Deployed on Render."),
+      text("При передаче задачи сохраняются канал, инициатор, исполнитель и описание. После выполнения у записи появляются статус и результат. Для ошибок и отмены есть отдельные состояния.", "Each handoff records the channel, requester, assignee and description. The stored task then receives a status and result, with distinct states for failure and cancellation."),
+      text("Когда координатор поручает программисту проверить сборку, результат остаётся связан с исходной задачей. Тест проверяет, что она не попадает в список другого канала.", "When the coordinator asks the programmer to check a build, the result stays linked to that assignment. A test verifies that another channel cannot list it."),
     ],
     tech: ["TypeScript", "Express", "zod", "Discord", "OpenRouter", "PostgreSQL", "Upstash Redis", "Vercel Cron", "Render"], repo: "ARGUS",
   },
@@ -194,22 +193,79 @@ export const PROJECTS = [
     tech: ["React", "TypeScript", "Convex", "AI tools", "CI"], repo: "convex-inbox",
   },
   {
-    id: "projects/figma-copy.tsx", title: "Figma Copy", language: "TypeScript React",
-    summary: text("Перенос Figma-дизайнов целиком или по фреймам в код с живым предпросмотром. Companion-плагин экспортирует слои и ассеты внутри Figma, обходя ограничения REST API.", "Convert complete Figma designs or selected frames into code with a live preview. A companion plugin exports layers and assets inside Figma, bypassing REST API rate limits."),
+    id: "projects/figma-copy.tsx", title: "Figma to Code", language: "TypeScript React",
+    summary: text("Плагин и веб-приложение переводят фреймы Figma в React, Vue или HTML. Генератор переносит Auto Layout во Flexbox и пересчитывает градиенты под размеры элемента.", "A plugin and web app that turn Figma frames into React, Vue or HTML. The generator maps Auto Layout to Flexbox and recalculates gradients for each element."),
     points: [
-      text("React + Tailwind, HTML, Vue SFC и React + CSS Modules; дерево слоёв, редактируемый Monaco и ZIP-экспорт.", "React + Tailwind, HTML, Vue SFC and React + CSS Modules; a layer tree, editable Monaco and ZIP export."),
-      text("Auto-layout → flexbox, дизайн-токены из variables, изображения, градиенты и адаптивные constraints. Тесты конвертера на Vitest.", "Auto-layout to flexbox, design tokens from variables, images, gradients and responsive constraints. Converter tests with Vitest."),
+      text("Генератор переводит координаты в пиксели, вычисляет угол и пересчитывает позиции цветов вдоль линии CSS-градиента. Для радиального градиента отдельно рассчитывает радиусы по двум осям.", "The generator converts handle positions to pixels, derives the angle and remaps color stops onto the CSS gradient line. Radial gradients use separate radii for each axis."),
+      text("В тестах есть прямоугольные слои, полупрозрачные заливки, градиентный текст и обводки. Это позволяет проверять расчёты при изменениях генератора.", "Tests cover rectangular layers, translucent fills, gradient text and strokes so changes to the generator can be checked against specific cases."),
     ],
     tech: ["React", "TypeScript", "Figma API", "Figma Plugin", "Tailwind", "Monaco", "Vitest"], repo: "figma-to-code",
   },
   {
-    id: "projects/personal-workspace.tsx", title: "Portfolio IDE", language: "TypeScript React",
-    summary: text("Это портфолио в формате VS Code: дерево файлов, вкладки, Ctrl+K, терминал и интерактивные песочницы. Внутри — приватный workspace с интеграциями и AI-ассистентом.", "This VS Code-inspired portfolio has a file tree, tabs, Ctrl+K, a terminal and interactive sandboxes. It also contains a private workspace with integrations and an AI assistant."),
+    id: "projects/personal-workspace.tsx", title: "Portfolio IDE / 7.0", language: "TypeScript React",
+    summary: text("У портфолио есть своя админка. В ней я объединил рабочие сервисы, ИИ-ассистента, граф знаний и аналитику посещений. В публичной части можно изучать проекты в IDE или летать между ними в 3D.", "I built a private workspace for the portfolio with service integrations, an AI assistant, a knowledge graph and visit analytics. Visitors can browse projects in an IDE or explore them in 3D."),
     points: [
-      text("GitHub OAuth, подписанные сессии, права владельца и гостевой демо-режим; хранение данных в Supabase.", "GitHub OAuth, signed sessions, owner permissions and a guest demo mode; data stored in Supabase."),
-      text("Заметки, задачи, календарь, почта, Telegram (чаты, отправка и дублирование), Notion, Google Drive и задачи из облачного Bitrix24. «Второй мозг» — граф заметок, AI-ассистент с доступом к инструментам кабинета, анализ данных по запросу, AI-воркфлоу, Repo Health и Figma → Code.", "Notes, tasks, calendar, mail, Telegram (chats, sending and mirroring), Notion, Google Drive and tasks from cloud Bitrix24. A knowledge-graph second brain, an AI assistant with access to workspace tools, on-demand data analysis, AI workflows, Repo Health and Figma to Code."),
+      text("В приложении 53 серверных маршрута. Через них работают авторизация, задачи, заметки, интеграции с GitHub, Figma, Google Drive, Notion, Bitrix24 и Telegram. В панели можно запускать рабочие сценарии и просматривать историю запусков.", "The app has 53 server routes for authentication, tasks, notes and integrations including GitHub, Figma, Google Drive, Notion, Bitrix24 and Telegram. The workspace can run workflows and show their run history."),
+      text("ИИ выделяет сущности и связи из задач, заметок, календаря, почты и документов. Для больших подборок Drive файлы обрабатываются небольшими партиями. При очистке графа среди дублей по названию остаётся более важный узел, а при равной важности учитывается число связей.", "AI extracts entities and relationships from tasks, notes, calendars, mail and documents. Large Drive collections are processed in small batches. Graph cleanup ranks nodes with duplicate names by importance, then by connection count."),
+      text("В IDE и версии 6.0 записывается поток событий с метками времени. Движения мыши, клики, прокрутка и открытые файлы воспроизводятся поверх копии сайта. Для набора текста сохраняется количество нажатий без содержимого. В Telegram приходит отчёт об источнике перехода, активном времени и действиях, включая скачивание резюме.", "The IDE and version 6.0 record timestamped events. The player reconstructs pointer motion, clicks, scrolling and opened files on a copy of the site. Typing is stored as a count without the text. Telegram reports include the referrer, active time and actions such as CV downloads."),
+      text("Решил обновить дизайн портфолио и попробовать новый способ показать проекты. В версии 7.0 можно пролететь из архива в космос, выбрать планету и открыть разбор проекта. В конце можно скачать карточку резюме или поделиться ею.", "I wanted to refresh the design and try a new way to present my work. In version 7.0 you fly from the archive into space, choose a planet and explore the project behind it. At the end you can download or share a profile card."),
     ],
-    tech: ["Next.js 16", "React 19", "TypeScript", "Tailwind 4", "Zustand", "Supabase"], repo: "portfolioV5", demo: "https://ypciiiak.online",
+    tech: ["Next.js 16", "React 19", "TypeScript", "Tailwind 4", "Zustand", "Supabase"], repo: "portfolioV5", demo: "https://ypciiiak.online/v7",
+  },
+  {
+    id: "projects/factum.md", title: "Factum", language: "Markdown",
+    summary: text("Дорабатывал страницы сайта и админку WordPress. Реализовал автоматическую группировку кейсов по услугам на главной. Также работал над внутренними сервисами агентства.", "Updated the agency website and WordPress admin panel. I built automatic grouping of homepage case studies by service and contributed to internal tools."),
+    points: [
+      text("На главной нужно показывать разные подборки проектов, сохраняя связь с записями портфолио.", "The homepage needs several collections of projects that stay connected to the portfolio entries."),
+      text("Шаблон WordPress читает тип услуги и отрасль из полей ACF. PHP группирует записи по услуге, а для каждой группы шаблон выводит отдельную ленту Swiper.", "The WordPress template reads the service type and industry from ACF fields. PHP groups the entries by service and renders a Swiper carousel for each group."),
+      text("Чтобы перенести кейс в другую подборку, редактор меняет услугу в записи. Разметку ленты править не приходится.", "An editor can move a case study to another collection by changing its service field without editing the carousel markup."),
+    ],
+    tech: ["WordPress","PHP","JavaScript"],
+    repo: "", demo: "https://factum.agency/",
+  },
+  {
+    id: "projects/rlp-group.md", title: "RLP Group", language: "Markdown",
+    summary: text("Полностью сверстал сайт, интегрировал его с WordPress и настроил админку. Разработал импорт групп полей ACF из темы с приоритетом настроек в базе.", "Built the complete front end, integrated WordPress and configured the admin panel. I developed an ACF field group importer that gives existing database settings priority during normal page loads."),
+    points: [
+      text("Поля направлений и новостей нужны сразу после установки темы. При этом редакции групп в админке должны сохраняться при обычной загрузке сайта.", "The theme needs its content fields on first install while preserving field group edits made in the admin panel."),
+      text("При регистрации темы PHP сверяет ключи групп с базой. Если группа уже есть в базе, локальное описание пропускается. Для обновления схемы есть отдельная команда импорта в админке.", "PHP checks group keys against the database when registering fields. A local definition is skipped if the group already exists. An explicit admin import updates the schema."),
+      text("Новая установка получает поля из кода. На работающем сайте повторный импорт запускается вручную, поскольку он заменяет определения существующих групп.", "A fresh installation gets its fields from code. On an existing site the import is manual because it replaces existing group definitions."),
+    ],
+    tech: ["WordPress","ACF","PHP","JavaScript"],
+    repo: "", demo: "https://rlpgroup.kz/",
+  },
+  {
+    id: "projects/3d-dental.md", title: "3D Dental", language: "Markdown",
+    summary: text("Доработал блоки сайта 3D Dental, содержимое которых раньше нельзя было менять через админку WordPress.", "Updated 3D Dental page sections whose content could not previously be edited in WordPress."),
+    points: [
+      text("Чтобы изменить содержимое этих блоков, редактору приходилось обращаться к разработчику.", "Editors needed a developer to change content in these sections."),
+      text("Настроил поля ACF для этих блоков и подключил их к шаблонам WordPress.", "I configured ACF fields for the sections and connected them to the WordPress templates."),
+      text("Теперь редактор может открыть страницу в админке, изменить нужное поле и обновить страницу без правок в коде.", "Editors can now update a field in the WordPress admin panel and publish the change without editing code."),
+    ],
+    tech: ["WordPress","ACF","PHP"],
+    repo: "", demo: "https://3ddental.kz/",
+  },
+  {
+    id: "projects/liugong.md", title: "LiuGong", language: "Markdown",
+    summary: text("Разработал админку каталога в Telegram, настроил отправку заявок менеджерам по странам и добавил защиту от дублей при повторном подтверждении.", "Built in-chat catalog management for a Telegram equipment bot, routed inquiries to managers by country and prevented duplicate submissions on repeated confirmation."),
+    points: [
+      text("При медленном соединении пользователь может нажать подтверждение дважды, пока Telegram ещё показывает кнопку.", "On a slow connection, a user can tap confirm twice before Telegram removes the button."),
+      text("Бот сохраняет заявку и завершает сценарий формы до обновления сообщения в Telegram. Отправка в чат менеджеров выполняется только для новой записи. Чат выбирается по стране.", "The bot saves the lead and marks the form complete before updating the Telegram message. Only a newly created record triggers delivery to the manager chat for the chosen country."),
+      text("У клиента и менеджера разные сводки по одной заявке. Менеджер получает её номер и данные для связи. Описание, характеристики и фото техники можно менять в самом боте.", "The customer and manager get different summaries of the same request. The manager receives a reference number and contact details. Admins edit equipment specs, descriptions and photos inside the bot."),
+    ],
+    tech: ["Python","aiogram","Telegram Bot API"],
+    repo: "",
+  },
+  {
+    id: "projects/al-lombard.md", title: "AL Lombard", language: "Markdown",
+    summary: text("Интегрировал сайт с WordPress, настроил админку и сверстал часть страниц. Реализовал постоянные ссылки на документы с выбором файла по языку сайта.", "Integrated WordPress, configured the admin panel and built part of the front end. I implemented stable document URLs that resolve to the appropriate language version."),
+    points: [
+      text("При замене PDF в медиатеке меняется адрес файла. Ссылки в интерфейсе должны оставаться рабочими для обеих языковых версий.", "Replacing a PDF in the media library can change its address. Links in both languages need to keep working."),
+      text("Короткие пути /docs/privacy и /docs/offer связаны с полями в настройках подвала. WordPress выбирает файл для текущего языка и перенаправляет посетителя на него.", "Short paths such as /docs/privacy and /docs/offer map to footer settings. WordPress selects the file for the current language and redirects the visitor to it."),
+      text("Редактор заменяет документ в одном поле. Для казахской версии сначала проверяется перевод, затем основной файл. Если нет обоих, сервер возвращает 404.", "An editor replaces a document in one field. The Kazakh site tries the translation first, then the default file. If neither exists the server returns a 404."),
+    ],
+    tech: ["WordPress","PHP","ACF"],
+    repo: "", demo: "https://allombard.kz/",
   },
 ];
 
