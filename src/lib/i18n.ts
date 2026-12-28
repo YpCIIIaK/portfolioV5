@@ -24,7 +24,7 @@ export const EN: Record<string, string> = {
   "Архивный срез на 19.06.2026. Это не текущие расходы и не полный список используемых сегодня инструментов; актуальную работу описывают разделы опыта и проектов.": "Archived snapshot from June 19, 2026. These are not current expenses or a complete list of today's tools; see experience and projects for current work.",
   "Полное резюме": "Full resume",
   "Эволюция увлечений": "Evolution of interests",
-  "PDF · 2 страницы": "PDF · 2 pages",
+  "PDF · 3 страницы": "PDF · 3 pages",
   "Образование": "Education",
   "Опыт работы": "Experience",
   "📄 Резюме": "Resume",

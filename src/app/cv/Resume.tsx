@@ -11,7 +11,10 @@ export function Resume({ en }: { en: boolean }) {
   const l = (ru: string, english: string) => en ? english : ru;
   const tr = (text: string) => en ? PROFILE_EN[text] ?? text : text;
   const jobs = en ? enJobs : EXPERIENCE;
-  const selected = en ? enProjects : featured;
+  const extra = (repo: string) => PROJECTS.filter((p) => p.repo === repo).map((p) => ({
+    title: p.title, tech: p.tech.join(", "), repo: p.repo, points: [p.summary, ...p.points].map(tr),
+  }));
+  const selected = [...extra("JobSearchTool"), ...(en ? enProjects : featured), ...extra("ARGUS"), ...extra("portfolioV5")];
   const names: Record<string, string> = {
     "projects/yasen-store.js": "Yasen · 3D furniture store",
     "projects/physlab-3d.js": "Physlab 3D · Physics sandbox",
@@ -42,7 +45,7 @@ export function Resume({ en }: { en: boolean }) {
         <Link href="/">{l("← Портфолио", "← Portfolio")}</Link>
         <div className="flex flex-wrap items-center gap-4">
           <Link href={en ? "/cv" : "/cv/en"} hrefLang={en ? "ru" : "en"}>{en ? "Русский" : "English"}</Link>
-          <a href={l("/Vladimir-CV.pdf", "/Vladimir-CV-EN.pdf")} download>{l("Скачать PDF · 2 страницы", "Download PDF · 2 pages")}</a>
+          <a href={l("/Vladimir-CV.pdf", "/Vladimir-CV-EN.pdf")} download>{l("Скачать PDF · 3 страницы", "Download PDF · 3 pages")}</a>
           <PrintButton en={en} />
         </div>
       </div>
@@ -67,7 +70,12 @@ export function Resume({ en }: { en: boolean }) {
       </Section>
       <div id="solutions" />
       <Section title={l("Инженерные решения", "Engineering solutions")}>
-        <ul className="mt-1 list-disc pl-5">{SOLUTIONS.map((point) => <li key={point}>{tr(point)}</li>)}</ul>
+        {SOLUTIONS.map(({ title, body }) => (
+          <article key={title} className="cv-entry mb-4">
+            <h3 className="font-semibold">{tr(title)}</h3>
+            <p className="mt-1">{tr(body)}</p>
+          </article>
+        ))}
       </Section>
       <Section title={l("Технологии", "Technical skills")}>
         <p>React, TypeScript, JavaScript, Next.js, Redux Toolkit, Zustand, HTML, CSS, WordPress.</p>
@@ -89,7 +97,7 @@ export function Resume({ en }: { en: boolean }) {
       </Section>
       <Section title={l("Другие проекты", "Other projects")}>
         <ul className="list-disc pl-5">
-          {PROJECTS.filter((p) => !featured.some((item) => item.repo === p.repo)).map((p) => (
+          {PROJECTS.filter((p) => !selected.some((item) => item.repo === p.repo)).map((p) => (
             <li key={p.id}><a href={`/?file=${encodeURIComponent(p.id)}`}>{en ? names[p.id] ?? p.title : p.title}</a> — {p.tech.slice(0, 3).join(", ")}</li>
           ))}
         </ul>

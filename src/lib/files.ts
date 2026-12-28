@@ -97,7 +97,7 @@ const resume: FileNode = {
     { t: "p", text: AVAILABILITY },
     { t: "links", items: [
       { label: "Полное резюме", href: "/cv" },
-      { label: "PDF · 2 страницы", href: "/Vladimir-CV.pdf" },
+      { label: "PDF · 3 страницы", href: "/Vladimir-CV.pdf" },
       ...CONTACTS,
     ] },
     { t: "h2", text: "Опыт работы" },
