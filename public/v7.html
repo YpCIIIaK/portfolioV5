@@ -1141,8 +1141,15 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
 #starUI footer{pointer-events:none}
 #finale{position:absolute;inset:0;z-index:15;outline:none}
 #warp{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-#summary5{position:absolute;top:53%;left:50%;transform:translate(-50%,-46%) scale(.88);opacity:0;transition:opacity .8s,transform 1s;display:grid;justify-items:center;gap:16px;width:100%}
-#finale.ready #summary5{transform:translate(-50%,-50%);opacity:1}
+#summary5{position:absolute;inset:68px 0 0;opacity:0;transition:opacity .6s;display:grid;grid-template-rows:minmax(0,1fr) auto}
+#finale.ready #summary5{opacity:1}
+#reader5{overflow:auto;overscroll-behavior:contain;scrollbar-color:#8ba0c7 #0c1121;outline-offset:-3px;padding:8px 0 18px;display:flex;flex-direction:column}
+#pass{margin:auto;flex:none;image-rendering:auto;touch-action:pan-x pan-y pinch-zoom}
+#bar5{display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap;padding:12px 8px max(12px,env(safe-area-inset-bottom));background:#090f1ef5;border-top:1px solid #a3c8ff42}
+#scale5{display:flex;align-items:center;gap:4px}
+#hall #scale5 button{padding:7px 10px;min-width:36px}
+#hall #scale5 button:disabled{opacity:.4;cursor:default}
+#hall #scale5 .fit5{color:#cdff92}
 #choices5{padding:22px;border:1px solid #97b4ee77;border-radius:14px;background:#10162a;color:white;width:min(420px,94vw);margin:auto}
 #choices5::backdrop{background:#040516ce}
 #choices5 div{display:flex;align-items:center;justify-content:space-between}
@@ -1154,13 +1161,14 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
 #enlarged5::backdrop{background:#020610ed}
 #enlarged5 img{display:block;width:clamp(1000px,94vw,1440px);cursor:zoom-out}
 #hall #enlarged5 button{position:sticky;float:right;right:0;top:0;margin-left:-70px;background:#080d1b;z-index:1}
-#pass{width:min(94vw,calc((100vh - 184px)*1.036),1080px);height:auto;border-radius:16px;border:1px solid #b8bcff77;box-shadow:0 0 100px #7574fb40}
+#pass{width:min(96%,var(--width5,960px));height:auto;border-radius:16px;border:1px solid #b8bcff77;box-shadow:0 0 80px #7574fb30}
 #tools5,#nav5{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap}
 #nav5{position:absolute;top:14px;left:3%}
 #finale a{color:#daf0ff;text-decoration:none;padding:10px}
 #hall #save5{background:#cdff92;color:#111a14}
-#msg5{color:#cdff92;min-height:20px}
-@media(max-width:950px){#starUI footer{display:none}#nav5{top:64px}#summary5{top:57%}#pass{max-width:84vh}}
+#msg5:empty{display:none}
+@media(max-width:950px){#starUI footer{display:none}#nav5{top:64px}#summary5{inset:118px 0 0}#bar5{gap:6px;padding:6px}#tools5,#nav5{gap:4px}#hall #finale :is(button,a){font-size:13px;padding:7px}}
+@media(max-width:540px){#tools5{font-size:12px}#hall #finale :is(button,a){font-size:12px;padding:7px 5px}#nav5{left:0;width:100%}}
 @media(prefers-reduced-motion:reduce){#summary5{transition:none}}
 </style>
 <button id="enterHall" hidden></button>
@@ -1761,7 +1769,7 @@ const end=document.createElement('section')
 end.id='finale'
 end.hidden=true
 end.tabIndex=-1
-end.innerHTML='<canvas id="warp"></canvas><div id="summary5"><canvas id="pass"></canvas><div id="tools5"></div><output id="msg5" aria-live="polite"></output></div><div id="nav5"></div>'
+end.innerHTML='<canvas id="warp"></canvas><div id="summary5"><div id="reader5" tabindex="0"><canvas id="pass"></canvas></div><div id="bar5"><div id="scale5"></div><div id="tools5"></div></div><output id="msg5" aria-live="polite"></output></div><div id="nav5"></div>'
 hall.append(end)
 const pass=el('pass'),warp=el('warp'),brush=warp.getContext('2d')
 const zoom5=document.createElement('dialog')
@@ -1782,7 +1790,31 @@ zoom5.onclick=()=>zoom5.close()
 pass.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pass.click()}}
 let started=0,animation=0,finished=false,photo
 const warpStars=Array.from({length:1150},()=>[Math.random()*6.283,Math.random(),Math.random()])
+const reader=el('reader5')
+let width5=960,fit5=false
+function scaleCard(reset=false){
+ const portion=reader.scrollTop/Math.max(1,pass.offsetHeight)
+ const next=fit5?Math.min(reader.clientWidth*.96,(reader.clientHeight-28)*1440/1390):width5
+ pass.style.width=Math.max(1,next)+'px'
+ reader.scrollTop=reset?0:portion*pass.offsetHeight
+ reader.scrollLeft=(reader.scrollWidth-reader.clientWidth)/2
+ const btns=el('scale5').querySelectorAll('button')
+ if(!btns.length)return
+ btns[0].disabled=pass.offsetWidth<=400
+ btns[2].disabled=pass.offsetWidth>=1440
+ btns[1].textContent=fit5?tr('Крупнее','Read'):tr('Целиком','Fit')
+ btns[1].setAttribute('aria-pressed',String(fit5))
+}
+new ResizeObserver(()=>{if(!end.hidden)scaleCard()}).observe(reader)
 function paint5(){
+ reader.setAttribute('aria-label',tr('Карточка резюме','Profile card'))
+ el('scale5').innerHTML='<button aria-label="'+tr('Уменьшить','Zoom out')+'">−</button><button class="fit5"></button><button aria-label="'+tr('Увеличить','Zoom in')+'">+</button>'
+ el('scale5').querySelectorAll('button').forEach((button,i)=>button.onclick=()=>{
+  if(i===1){fit5=!fit5;width5=960}
+  else{width5=Math.min(1440,Math.max(400,pass.offsetWidth+(i===2?160:-160)));fit5=false}
+  scaleCard(i===1)
+ })
+
  pass.setAttribute('aria-label',tr('Увеличить карточку Владимира','Enlarge Vladimir’s profile card'))
  const g=pass.getContext('2d')
  pass.width=1440;pass.height=1390
@@ -1847,7 +1879,7 @@ function paint5(){
  photo=new File([Uint8Array.from(atob(pass.toDataURL().split(',')[1]),x=>x.charCodeAt(0))],'Vladimir-'+lang+'.png',{type:'image/png'})
  el('tools5').innerHTML='<button id="save5">↓ '+tr('Карточка PNG','Card PNG')+'</button><button id="share5">'+tr('Поделиться','Share')+' ↗</button><a download="Vladimir-CV-'+lang+'.pdf" href="'+pdfs[lang]+'">↓ '+tr('Резюме PDF','CV PDF')+'</a><a href="'+tr('/cv#solutions','/cv/en#solutions')+'">'+tr('Решения','Solutions')+' ↗</a>'
  el('nav5').innerHTML='<button id="prev5">← '+tr('Назад','Back')+'</button><button id="home5">'+tr('В начало','Start over')+'</button><a href="/?design=ide">'+tr('Обычный вид','Classic view')+' ↗</a>'
- el('msg5').textContent=''
+ scaleCard();el('msg5').textContent=''
  el('prev5').onclick=()=>leave5(false)
  el('home5').onclick=()=>leave5(true)
  el('save5').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(photo);a.download=photo.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}
@@ -1903,7 +1935,7 @@ function draw5(now){
  g.strokeStyle='#fff4ce';g.lineWidth=.013*r;g.stroke()
  g.globalAlpha=1
  if(t<1)animation=requestAnimationFrame(draw5)
- else{finished=true;end.classList.add('ready');el('summary5').inert=false}
+ else{finished=true;end.classList.add('ready');el('summary5').inert=false;if(document.activeElement===end)reader.focus({preventScroll:true})}
 }
 function size5(){
  const scale=Math.min(devicePixelRatio,1600/innerWidth)
@@ -1913,7 +1945,7 @@ function size5(){
 function enter5(){
  if(flight||!end.hidden)return
  finished=false;ui.inert=true;ui.style.opacity=0;end.hidden=false;end.focus();el('summary5').inert=true
- paint5();size5();started=performance.now();animation=requestAnimationFrame(draw5)
+ width5=Math.min(960,reader.clientWidth*.96);fit5=false;paint5();scaleCard(true);size5();started=performance.now();animation=requestAnimationFrame(draw5)
 }
 function leave5(home){
  if(location.hash.startsWith('#overview'))history.replaceState(null,'',location.pathname+location.search)
