@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { PrintButton } from "./PrintButton";
-import { hasPublicRepo, ROLE, SUMMARY, AVAILABILITY, LANGUAGES, CONTACTS, EDUCATION, AI_USAGE, EXPERIENCE, PROJECTS } from "@/lib/profile";
+import { SOLUTIONS, hasPublicRepo, ROLE, SUMMARY, AVAILABILITY, LANGUAGES, CONTACTS, EDUCATION, AI_USAGE, EXPERIENCE, PROJECTS } from "@/lib/profile";
 
 import { featured } from "./projects";
 
@@ -64,6 +64,10 @@ export function Resume({ en }: { en: boolean }) {
             <ul className="mt-1 list-disc pl-5">{job.points.map((point) => <li key={point}>{point}</li>)}</ul>
           </div>
         ))}
+      </Section>
+      <div id="solutions" />
+      <Section title={l("Инженерные решения", "Engineering solutions")}>
+        <ul className="mt-1 list-disc pl-5">{SOLUTIONS.map((point) => <li key={point}>{tr(point)}</li>)}</ul>
       </Section>
       <Section title={l("Технологии", "Technical skills")}>
         <p>React, TypeScript, JavaScript, Next.js, Redux Toolkit, Zustand, HTML, CSS, WordPress.</p>

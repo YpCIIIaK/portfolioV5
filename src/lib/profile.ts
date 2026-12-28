@@ -40,21 +40,30 @@ export const SKILLS = {
   integrations: ["Telegram bots & Mini Apps", "Discord bots", "Chrome MV3", "Figma API"],
 };
 
+export const SOLUTIONS = [
+  text("Разработал плагин для региональных сайтов WordPress. Сначала переношу группы полей ACF, затем записи и медиа. Плагин сопоставляет ID объектов между сайтами и проверяет изображения.", "Built a WordPress plugin that transfers ACF field groups before posts and media. It maps object IDs between sites and checks images after transfer."),
+  text("Разработал плагин для передачи заявок из Contact Form 7 в Битрикс24 с UTM-метками и источником перехода. Доработал существующую интеграцию WooCommerce с CRM.", "Built a plugin that sends Contact Form 7 leads to Bitrix24 with campaign tags and referral sources. Extended an existing WooCommerce integration."),
+  text("Заменил ручную сборку страниц единым типом записей WordPress с двумя шаблонами и полями ACF. Сохранил вывод карточек через существующий шорткод.", "Replaced manually assembled pages with a custom post type, two templates and ACF fields. Kept the existing shortcode for displaying cards."),
+  text("Подключил форму к Google Sheets через WordPress REST API и Apps Script. Сервер проверяет поля и подтверждает регистрацию после успешной записи в таблицу.", "Connected a form to Google Sheets through the WordPress REST API and Apps Script. The server validates the fields and confirms registration after a successful write."),
+  text("Реализовал распределение заявок по странам в Telegram. Бот сохраняет заявку до отправки менеджеру, поэтому повторное нажатие не создаёт дубль.", "Implemented country-based routing in Telegram. The bot saves each request before notifying a manager to prevent duplicate submissions."),
+  text("Автоматизировал сборку казахской версии сайта на Python. Скрипт подставляет переводы и обновляет ссылки на страницы, документы и медиафайлы.", "Automated the Kazakh site build with Python, applying translations and rewriting links to pages, documents and media."),
+  text("Уменьшил суммарный размер пяти видеопостеров на 43,6% при переходе с JPEG на WebP.", "Reduced the combined size of five video posters by 43.6% by converting JPEG files to WebP."),
+  text("В прототипе Telegram-бота реализовал замену клиентских данных метками перед отправкой в модель и восстановление значений в ответе. Состояние опроса сохраняется в базе.", "Built a Telegram prototype that masks client data before model calls and restores values in the response. Survey progress persists in a database."),
+];
+
 export const EXPERIENCE = [
   {
-    id: "experience/factum.md", title: "Factum · Frontend / WordPress Developer",
+    id: "experience/agency.md", title: "Web Agency · Frontend / WordPress Developer",
     period: text("2026 — настоящее время · клиентские проекты", "2026 — present · client work"),
     points: [
-      text("Участвовал в 21 проекте. Среди них RLP Group, 3D Dental, LiuGong и AL Lombard.", "Contributed to 21 projects including RLP Group, 3D Dental, LiuGong and AL Lombard."),
+      text("Участвовал в разработке и поддержке 21+ проектов.", "Contributed to development and support across 21+ projects."),
       text("Разрабатываю и поддерживаю корпоративные сайты, интернет-магазины и лендинги. Верстаю по макетам Figma, дорабатываю страницы и исправляю ошибки.", "I build and maintain corporate websites, online stores and landing pages from Figma designs."),
       text("Разрабатываю темы и плагины WordPress. Настраиваю типы записей и поля ACF, чтобы редакторы могли менять контент через админ-панель.", "I develop WordPress themes and plugins with custom post types and ACF fields for editors."),
-      text("Для сайта агентства доработал раздел проектов и настроил синхронизацию кейсов между региональными сайтами через Factum Sync в WordPress Multisite.", "I updated the agency’s project pages and synchronized case studies across regional sites using Factum Sync on WordPress Multisite."),
-      text("Подключаю Contact Form 7 и WooCommerce к Битрикс24 через вебхуки. Настраиваю уведомления о заявках в Telegram и отслеживание событий в Google Tag Manager.", "I connect Contact Form 7 and WooCommerce to Bitrix24 via webhooks and set up Telegram notifications and Google Tag Manager events."),
       text("Переношу сайты между серверами, включая базы данных и медиатеку. Настраиваю языковые версии в Polylang.", "I migrate sites, databases and media between servers and configure multilingual content in Polylang."),
     ],
   },
   {
-    id: "experience/hr-search-platform.md", title: "Hyranse · Full-Stack Intern",
+    id: "experience/hr-search-platform.md", title: "HR Tech · Full-Stack Intern",
     period: text("Стажировка · React / NestJS / OpenSearch", "Internship · React / NestJS / OpenSearch"),
     points: [
       text("Разработал фильтры поиска на React и Redux Toolkit. Сохранял параметры в URL и проверял их через Zod. Для расчёта стажа объединил пересекающиеся периоды работы.", "I developed React and Redux Toolkit search filters with URL state, Zod validation and overlap-aware experience calculation."),
@@ -65,7 +74,7 @@ export const EXPERIENCE = [
     ],
   },
   {
-    id: "experience/vortan.md", title: "Vortan · Frontend / Full-Stack",
+    id: "experience/fintech.md", title: "Fintech · Frontend / Full-Stack",
     period: text("4+ месяца · core-команда стартапа", "4+ months · startup core team"),
     points: [
       text("Разрабатывал интерфейсы для настройки торговых стратегий, тестирования на исторических данных и управления ботами.", "I built interfaces to configure trading strategies, test them on historical data and manage bots."),
@@ -73,7 +82,7 @@ export const EXPERIENCE = [
     ],
   },
   {
-    id: "experience/telegram-bots.md", title: "YourTar · Telegram Bot Developer",
+    id: "experience/telegram-bots.md", title: "Automation · Telegram Bot Developer",
     period: text("Около 6 месяцев · PHP / Python", "About 6 months · PHP / Python"),
     points: [
       text("Разрабатывал ботов для отчётности магазина, онлайн-школы и учёта абонементов. Реализовал административные команды, разграничение прав и уведомления.", "Bots for retail reporting, an online school and membership tracking: admin commands, notifications, integrations and automated reports."),
@@ -81,7 +90,7 @@ export const EXPERIENCE = [
     ],
   },
   {
-    id: "experience/paraweb.md", title: "Paraweb · Web Developer Intern",
+    id: "experience/web-internship.md", title: "Web Studio · Web Developer Intern",
     period: text("1 месяц · стажировка", "1 month · internship"),
     points: [
       text("Дорабатывал интерфейс действующего сайта и исправлял ошибки. Работал с Git Flow и участвовал в ревью кода.", "Production frontend features and bug fixes; Git-flow and code review."),
@@ -212,61 +221,7 @@ export const PROJECTS = [
     ],
     tech: ["Next.js 16", "React 19", "TypeScript", "Tailwind 4", "Zustand", "Supabase"], repo: "portfolioV5", demo: "https://ypciiiak.online/v7",
   },
-  {
-    id: "projects/factum.md", title: "Factum", language: "Markdown",
-    summary: text("Дорабатывал страницы сайта и админку WordPress. Реализовал автоматическую группировку кейсов по услугам на главной. Также работал над внутренними сервисами агентства.", "Updated the agency website and WordPress admin panel. I built automatic grouping of homepage case studies by service and contributed to internal tools."),
-    points: [
-      text("На главной нужно показывать разные подборки проектов, сохраняя связь с записями портфолио.", "The homepage needs several collections of projects that stay connected to the portfolio entries."),
-      text("Шаблон WordPress читает тип услуги и отрасль из полей ACF. PHP группирует записи по услуге, а для каждой группы шаблон выводит отдельную ленту Swiper.", "The WordPress template reads the service type and industry from ACF fields. PHP groups the entries by service and renders a Swiper carousel for each group."),
-      text("Чтобы перенести кейс в другую подборку, редактор меняет услугу в записи. Разметку ленты править не приходится.", "An editor can move a case study to another collection by changing its service field without editing the carousel markup."),
-    ],
-    tech: ["WordPress","PHP","JavaScript"],
-    repo: "", demo: "https://factum.agency/",
-  },
-  {
-    id: "projects/rlp-group.md", title: "RLP Group", language: "Markdown",
-    summary: text("Полностью сверстал сайт, интегрировал его с WordPress и настроил админку. Разработал импорт групп полей ACF из темы с приоритетом настроек в базе.", "Built the complete front end, integrated WordPress and configured the admin panel. I developed an ACF field group importer that gives existing database settings priority during normal page loads."),
-    points: [
-      text("Поля направлений и новостей нужны сразу после установки темы. При этом редакции групп в админке должны сохраняться при обычной загрузке сайта.", "The theme needs its content fields on first install while preserving field group edits made in the admin panel."),
-      text("При регистрации темы PHP сверяет ключи групп с базой. Если группа уже есть в базе, локальное описание пропускается. Для обновления схемы есть отдельная команда импорта в админке.", "PHP checks group keys against the database when registering fields. A local definition is skipped if the group already exists. An explicit admin import updates the schema."),
-      text("Новая установка получает поля из кода. На работающем сайте повторный импорт запускается вручную, поскольку он заменяет определения существующих групп.", "A fresh installation gets its fields from code. On an existing site the import is manual because it replaces existing group definitions."),
-    ],
-    tech: ["WordPress","ACF","PHP","JavaScript"],
-    repo: "", demo: "https://rlpgroup.kz/",
-  },
-  {
-    id: "projects/3d-dental.md", title: "3D Dental", language: "Markdown",
-    summary: text("Доработал блоки сайта 3D Dental, содержимое которых раньше нельзя было менять через админку WordPress.", "Updated 3D Dental page sections whose content could not previously be edited in WordPress."),
-    points: [
-      text("Чтобы изменить содержимое этих блоков, редактору приходилось обращаться к разработчику.", "Editors needed a developer to change content in these sections."),
-      text("Настроил поля ACF для этих блоков и подключил их к шаблонам WordPress.", "I configured ACF fields for the sections and connected them to the WordPress templates."),
-      text("Теперь редактор может открыть страницу в админке, изменить нужное поле и обновить страницу без правок в коде.", "Editors can now update a field in the WordPress admin panel and publish the change without editing code."),
-    ],
-    tech: ["WordPress","ACF","PHP"],
-    repo: "", demo: "https://3ddental.kz/",
-  },
-  {
-    id: "projects/liugong.md", title: "LiuGong", language: "Markdown",
-    summary: text("Разработал админку каталога в Telegram, настроил отправку заявок менеджерам по странам и добавил защиту от дублей при повторном подтверждении.", "Built in-chat catalog management for a Telegram equipment bot, routed inquiries to managers by country and prevented duplicate submissions on repeated confirmation."),
-    points: [
-      text("При медленном соединении пользователь может нажать подтверждение дважды, пока Telegram ещё показывает кнопку.", "On a slow connection, a user can tap confirm twice before Telegram removes the button."),
-      text("Бот сохраняет заявку и завершает сценарий формы до обновления сообщения в Telegram. Отправка в чат менеджеров выполняется только для новой записи. Чат выбирается по стране.", "The bot saves the lead and marks the form complete before updating the Telegram message. Only a newly created record triggers delivery to the manager chat for the chosen country."),
-      text("У клиента и менеджера разные сводки по одной заявке. Менеджер получает её номер и данные для связи. Описание, характеристики и фото техники можно менять в самом боте.", "The customer and manager get different summaries of the same request. The manager receives a reference number and contact details. Admins edit equipment specs, descriptions and photos inside the bot."),
-    ],
-    tech: ["Python","aiogram","Telegram Bot API"],
-    repo: "",
-  },
-  {
-    id: "projects/al-lombard.md", title: "AL Lombard", language: "Markdown",
-    summary: text("Интегрировал сайт с WordPress, настроил админку и сверстал часть страниц. Реализовал постоянные ссылки на документы с выбором файла по языку сайта.", "Integrated WordPress, configured the admin panel and built part of the front end. I implemented stable document URLs that resolve to the appropriate language version."),
-    points: [
-      text("При замене PDF в медиатеке меняется адрес файла. Ссылки в интерфейсе должны оставаться рабочими для обеих языковых версий.", "Replacing a PDF in the media library can change its address. Links in both languages need to keep working."),
-      text("Короткие пути /docs/privacy и /docs/offer связаны с полями в настройках подвала. WordPress выбирает файл для текущего языка и перенаправляет посетителя на него.", "Short paths such as /docs/privacy and /docs/offer map to footer settings. WordPress selects the file for the current language and redirects the visitor to it."),
-      text("Редактор заменяет документ в одном поле. Для казахской версии сначала проверяется перевод, затем основной файл. Если нет обоих, сервер возвращает 404.", "An editor replaces a document in one field. The Kazakh site tries the translation first, then the default file. If neither exists the server returns a 404."),
-    ],
-    tech: ["WordPress","PHP","ACF"],
-    repo: "", demo: "https://allombard.kz/",
-  },
+
 ];
 
 // Only link repositories confirmed to be public. Keep demos independent.
@@ -289,7 +244,14 @@ export const projectFiles: FileNode[] = PROJECTS.map((p) => ({
   ],
 }));
 
-export const experienceFiles: FileNode[] = EXPERIENCE.map((job) => ({
+export const experienceFiles: FileNode[] = EXPERIENCE.map<FileNode>((job) => ({
   id: job.id, name: job.id.split("/").pop()!, language: "Markdown",
   blocks: [{ t: "h1", text: job.title }, { t: "p", text: job.period }, { t: "ul", items: job.points }],
 }));
+experienceFiles.push({
+  id: "experience/solutions.md", name: "solutions.md", language: "Markdown",
+  blocks: [
+    { t: "h1", text: text("Инженерные решения", "Engineering solutions") },
+    { t: "ul", items: SOLUTIONS },
+  ],
+});

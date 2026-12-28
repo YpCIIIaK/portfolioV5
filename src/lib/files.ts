@@ -259,11 +259,11 @@ const multiAgent: FileNode = {
 };
 
 const vortan: FileNode = {
-  id: "projects/vortan-crypto.tsx",
-  name: "vortan-crypto.tsx",
+  id: "projects/trading-tools.tsx",
+  name: "trading-tools.tsx",
   language: "TypeScript React",
   blocks: [
-    { t: "h1", text: "Vortan — крипто-инструменты и торговые боты" },
+    { t: "h1", text: "Fintech — крипто-инструменты и торговые боты" },
     { t: "callout", text: "Стартап, core-команда, 4+ месяца. Прошли во 2-й этап акселератора Google (ресурсы и серверные мощности на год)." },
     { t: "p", text: "Руковожу frontend- и частично fullstack-разработкой инструментов для криптоаналитики, конструкторов стратегий, бэктестинга и AI-ботов для трейдинга." },
     { t: "h2", text: "Моя зона" },
@@ -380,7 +380,7 @@ const extensions: FileNode = {
     { t: "p", text: "Chrome-расширения (Manifest V3) для TraderNet (Freedom Bank) и Binance: улучшение интерфейса, продуктивности и аналитики прямо поверх сайта биржи." },
     { t: "ul", items: ["Улучшения UI, дополнительные панели и метрики", "Автоматизация действий, мониторинг рынка, уведомления", "Интеграция с API торговых платформ", "Набор утилит: парсер данных, детектор CSS, «копировалка» интерфейсных блоков"] },
 
-    { t: "h2", text: "Кейс: Vortan Crypto Analytics (Binance overlay)" },
+    { t: "h2", text: "Кейс: Fintech Crypto Analytics (Binance overlay)" },
     { t: "callout", text: "MV3-расширение, которое считает Master Trend, полосы Боллинджера и риск-профиль портфеля 100% локально в браузере — без API-ключей биржи и без вынесения торговых данных наружу." },
     { t: "p", text: "Расширение рисует поверх binance.com свой overlay с аналитикой, а лёгкий backend (Next.js + Supabase) нужен только для аккаунтов и опциональной синхронизации портфеля между устройствами." },
 
@@ -481,7 +481,7 @@ const marketLive: FileNode = {
   language: "TypeScript React",
   blocks: [
     { t: "h1", text: "Крипторынок — realtime" },
-    { t: "p", text: "Живые цены с Binance по WebSocket (тот же realtime-слой, что я делаю в Vortan): мультиплексированный поток, авто-реконнект с экспоненциальным backoff. Цена мигает зелёным/красным на каждом тике." },
+    { t: "p", text: "Живые цены с Binance по WebSocket (тот же realtime-слой, что я использую в торговых приложениях): мультиплексированный поток, авто-реконнект с экспоненциальным backoff. Цена мигает зелёным/красным на каждом тике." },
     { t: "callout", text: "Это не картинка — это настоящий WebSocket к wss://stream.binance.com. Открой DevTools → Network → WS." },
   ],
 };

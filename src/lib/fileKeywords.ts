@@ -15,9 +15,9 @@ const KEYWORDS: Record<string, string[]> = {
   "projects/hephaestus.ts": ["hephaestus", "гефест", "dag", "пайплайн", "pipeline", "ollama", "bm25"],
   "projects/cyberpath.html": ["cyber", "кибер", "безопасн", "owasp", "mitre", "pentest", "cyberpath", "tryhackme"],
   "projects/personal-workspace.tsx": ["workspace", "portfolio", "портфолио", "кабинет"],
-  "experience/factum.md": ["factum", "фактум", "wordpress", "acf", "cf7", "cms", "агентств"],
-  "experience/paraweb.md": ["paraweb", "паравеб"],
-  "experience/vortan.md": ["vortan", "акселератор", "стартап"],
+  "experience/agency.md": ["wordpress", "acf", "cf7", "cms", "агентств"],
+  "experience/web-internship.md": ["стажировка", "internship"],
+  "experience/fintech.md": ["fintech", "акселератор", "стартап"],
 
   "projects/wifi-analyzer.go": [
     "go", "golang", "голанг", "wifi", "wi-fi", "вайфай", "сеть", "сети", "network",
@@ -36,8 +36,8 @@ const KEYWORDS: Record<string, string[]> = {
     "ai", "ии", "llm", "rag", "агент", "agent", "арена", "arena", "нейросет",
     "мультиаг", "multi-agent", "цепочк", "openrouter",
   ],
-  "projects/vortan-crypto.tsx": [
-    "крипт", "crypto", "vortan", "вортан", "трейд", "trade", "бинанс", "binance",
+  "projects/trading-tools.tsx": [
+    "крипт", "crypto", "fintech", "вортан", "трейд", "trade", "бинанс", "binance",
     "стартап", "startup", "бэктест", "стратег", "realtime", "websocket", "сокет",
     "реалтайм", "rxjs", "акселератор", "google",
   ],
@@ -60,7 +60,7 @@ const KEYWORDS: Record<string, string[]> = {
   ],
   "experience/browser-extensions.md": [
     "расширен", "extension", "chrome", "хром", "браузер", "browser", "tradernet",
-    "manifest", "mv3", "vortan", "вортан", "binance", "бинанс", "overlay", "оверлей",
+    "manifest", "mv3", "fintech", "вортан", "binance", "бинанс", "overlay", "оверлей",
     "боллиндж", "bollinger", "тренд", "trend", "риск", "risk", "supabase", "supabase",
     "контент-скрипт", "content script", "pagehook", "перехват",
   ],

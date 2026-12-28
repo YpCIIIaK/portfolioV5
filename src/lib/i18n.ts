@@ -169,8 +169,8 @@ export const EN: Record<string, string> = {
   "Telegram-бот (текст, фото, документы, голос) и система переиспользуемых скиллов (SKILL.md).":
     "A Telegram bot (text, photos, documents, voice) and a system of reusable skills (SKILL.md).",
 
-  // ---- Vortan ----
-  "Vortan — крипто-инструменты и торговые боты": "Vortan — crypto tools and trading bots",
+  // ---- Fintech ----
+  "Fintech — крипто-инструменты и торговые боты": "Fintech — crypto tools and trading bots",
   "Стартап, core-команда, 4+ месяца. Прошли во 2-й этап акселератора Google (ресурсы и серверные мощности на год).":
     "A startup, core team, 4+ months. We made it to stage 2 of the Google accelerator (a year of resources and server capacity).",
   "Руковожу frontend- и частично fullstack-разработкой инструментов для криптоаналитики, конструкторов стратегий, бэктестинга и AI-ботов для трейдинга.":
@@ -381,7 +381,7 @@ export const EN: Record<string, string> = {
   "Интеграция с API торговых платформ": "Integration with trading-platform APIs",
   "Набор утилит: парсер данных, детектор CSS, «копировалка» интерфейсных блоков":
     "A toolset: data parser, CSS detector, a UI-block \"copier\"",
-  "Кейс: Vortan Crypto Analytics (Binance overlay)": "Case study: Vortan Crypto Analytics (Binance overlay)",
+  "Кейс: Fintech Crypto Analytics (Binance overlay)": "Case study: Fintech Crypto Analytics (Binance overlay)",
   "MV3-расширение, которое считает Master Trend, полосы Боллинджера и риск-профиль портфеля 100% локально в браузере — без API-ключей биржи и без вынесения торговых данных наружу.":
     "An MV3 extension that computes Master Trend, Bollinger Bands and a portfolio risk profile 100% locally in the browser — without exchange API keys and without sending trading data anywhere.",
   "Расширение рисует поверх binance.com свой overlay с аналитикой, а лёгкий backend (Next.js + Supabase) нужен только для аккаунтов и опциональной синхронизации портфеля между устройствами.":
@@ -424,8 +424,8 @@ export const EN: Record<string, string> = {
   "Доказательство, а не скриншот: данные запрашиваются в реальном времени. Сетка умеет объединять несколько источников в один календарь (на будущее).":
     "Proof, not a screenshot: the data is requested in real time. The grid can merge several sources into one calendar (for the future).",
   "Крипторынок — realtime": "Crypto market — realtime",
-  "Живые цены с Binance по WebSocket (тот же realtime-слой, что я делаю в Vortan): мультиплексированный поток, авто-реконнект с экспоненциальным backoff. Цена мигает зелёным/красным на каждом тике.":
-    "Live prices from Binance over WebSocket (the same realtime layer I build at Vortan): a multiplexed stream, auto-reconnect with exponential backoff. The price flashes green/red on every tick.",
+  "Живые цены с Binance по WebSocket (тот же realtime-слой, что я использую в торговых приложениях): мультиплексированный поток, авто-реконнект с экспоненциальным backoff. Цена мигает зелёным/красным на каждом тике.":
+    "Live prices from Binance over WebSocket (the same realtime layer used in trading tools): a multiplexed stream, auto-reconnect with exponential backoff. The price flashes green/red on every tick.",
   "Это не картинка — это настоящий WebSocket к wss://stream.binance.com. Открой DevTools → Network → WS.":
     "This isn't an image — it's a real WebSocket to wss://stream.binance.com. Open DevTools → Network → WS.",
 

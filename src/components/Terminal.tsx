@@ -76,7 +76,7 @@ export function Terminal() {
         break;
       case "about":
         print([
-          "2+ года: Factum, HR-tech, Vortan, боты и собственные продукты.",
+          "2+ года: Web Agency, HR-tech, Fintech, боты и собственные продукты.",
           "React/TS/Next + Node/NestJS/Convex + WordPress + AI.",
           "Tip: `cat about/about.md`",
         ]);

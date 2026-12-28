@@ -14,7 +14,7 @@ const TAGS: Record<string, string> = {
   "projects/hephaestus.ts": "Multi-agent LLM arena · DAG pipelines",
   "projects/cyberpath.html": "Interactive cybersecurity courses in the browser",
   "projects/personal-workspace.tsx": "Portfolio IDE & private workspace",
-  "experience/factum.md": "Agency client work · Frontend + WordPress",
+  "experience/agency.md": "Agency client work · Frontend + WordPress",
 
   "README.md": "Frontend, full-stack & AI tools",
   ".vscode/settings.json": "Live settings.json that re-themes the site",
@@ -24,7 +24,7 @@ const TAGS: Record<string, string> = {
   "projects/pc-health-monitor.go": "Realtime PC health monitor · Go agent",
   "projects/repo-janitor.ts": "Repository health · 27 checks · A–F grade",
   "projects/multi-agent-arena.ts": "An arena for AI agents · RAG + chains",
-  "projects/vortan-crypto.tsx": "Crypto trading tools · Binance realtime",
+  "projects/trading-tools.tsx": "Crypto trading tools · Binance realtime",
   "projects/chrome-extensions-suite.tsx": "Chrome MV3 suite · privacy, RAM, UI skins",
   "projects/repo-visualizer.tsx": "Repo structure graphs + AI code analysis",
   "experience/hr-search-platform.md": "HR search platform · React + NestJS + OpenSearch",

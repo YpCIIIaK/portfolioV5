@@ -273,8 +273,8 @@ function localAnswer(q: string, mode: string, lang: "ru" | "en" = "ru"): string 
       : "Да, Владимир пишет на Go: локальные агенты сбора метрик (WiFi Analyzer, PC Health Monitor) на gopsutil и gorilla/websocket, горутины, кросс-компиляция под Windows/Linux, чистые парсеры с тестами. Открой projects/wifi-analyzer.go.";
   if (has("realtime", "websocket", "сокет", "реалтайм"))
     return en
-      ? "Realtime is a strong suit: WebSocket with auto-reconnect (exponential backoff), multiplexed streams over one socket, a single poll loop fanning out snapshots to many clients. Examples — projects/vortan-crypto.tsx and live/market.live.tsx (live Binance prices)."
-      : "Realtime — сильная сторона: WebSocket с авто-реконнектом (exponential backoff), мультиплексирование потоков по одному сокету, один poll-loop раздаёт снапшоты многим клиентам. Примеры — projects/vortan-crypto.tsx и live/market.live.tsx (живые цены Binance).";
+      ? "Realtime is a strong suit: WebSocket with auto-reconnect (exponential backoff), multiplexed streams over one socket, a single poll loop fanning out snapshots to many clients. Examples — projects/trading-tools.tsx and live/market.live.tsx (live Binance prices)."
+      : "Realtime — сильная сторона: WebSocket с авто-реконнектом (exponential backoff), мультиплексирование потоков по одному сокету, один poll-loop раздаёт снапшоты многим клиентам. Примеры — projects/trading-tools.tsx и live/market.live.tsx (живые цены Binance).";
   if (has("ai", "ии", "llm", "rag", "agent", "агент"))
     return en
       ? "AI is the main focus right now: Multi-Agent Arena (agent chains, RAG, analytics), LLM integration via OpenRouter and the Claude API. This very chat is his work too :)"
@@ -285,16 +285,16 @@ function localAnswer(q: string, mode: string, lang: "ru" | "en" = "ru"): string 
       : "Фронтенд — база Владимира: React 18/19 + TypeScript strict, Next.js (App Router), Angular 19, Vue 3, продвинутый UX (⌘K, виртуальный скролл, потоковый UI). Весь этот сайт — Next.js + TS.";
   if (has("опыт", "experience", "работал", "стартап", "vortan"))
     return en
-      ? "2+ years: the Vortan startup (crypto, core team, made it to stage 2 of the Google accelerator), an HR-tech internship (React+NestJS+OpenSearch), Telegram bots, browser extensions. Details — in the experience/ folder."
-      : "2+ года: стартап Vortan (крипто, core-команда, прошли во 2-й этап Google-акселератора), HR-tech стажировка (React+NestJS+OpenSearch), Telegram-боты, браузерные расширения. Подробно — в папке experience/.";
+      ? "2+ years: a fintech startup (crypto, core team, made it to stage 2 of the Google accelerator), an HR-tech internship (React+NestJS+OpenSearch), Telegram bots, browser extensions. Details — in the experience/ folder."
+      : "2+ года: финтех-стартап (крипто, core-команда, прошли во 2-й этап Google-акселератора), HR-tech стажировка (React+NestJS+OpenSearch), Telegram-боты, браузерные расширения. Подробно — в папке experience/.";
   if (has("контакт", "связ", "нанять", "hire", "email", "почта", "telegram", "contact"))
     return en
       ? "Get in touch: email bigboyvova01@gmail.com or GitHub github.com/YpCIIIaK. The site has a working form — open contact/contact.tsx."
       : "Связаться: email bigboyvova01@gmail.com или GitHub github.com/YpCIIIaK. На сайте есть рабочая форма — открой contact/contact.tsx.";
   if (has("проект", "project", "портфолио"))
     return en
-      ? "Top projects: WiFi Analyzer and PC Health Monitor (Go agents), Repo Janitor (27 checks, 1600+ tests, CLI+Action+web scan), Multi-Agent Arena (AI), Vortan (crypto trading). The projects/ folder + live data in live/."
-      : "Топ-проекты: WiFi Analyzer и PC Health Monitor (Go-агенты), Repo Janitor (27 проверок, 1600+ тестов, CLI+Action+веб-скан), Multi-Agent Arena (ИИ), Vortan (крипто-трейдинг). Папка projects/ + живые данные в live/.";
+      ? "Top projects: WiFi Analyzer and PC Health Monitor (Go agents), Repo Janitor (27 checks, 1600+ tests, CLI+Action+web scan), Multi-Agent Arena (AI), Fintech (crypto trading). The projects/ folder + live data in live/."
+      : "Топ-проекты: WiFi Analyzer и PC Health Monitor (Go-агенты), Repo Janitor (27 проверок, 1600+ тестов, CLI+Action+веб-скан), Multi-Agent Arena (ИИ), Fintech (крипто-трейдинг). Папка projects/ + живые данные в live/.";
   if (has("ccusage", "claude code", "openrouter", "сколько потрат", "какие модел", "использует ии", "usage", "токен", "token"))
     return en
       ? "Vladimir actively uses AI in his work: Claude Code (Anthropic's agent, mostly Opus 4.8) and OpenRouter (dozens of models via one API). Real stats — in meta/ai-usage.json: Claude Code ~$729 / ~849M tokens, OpenRouter ~$18 / ~282M tokens across 42 models."

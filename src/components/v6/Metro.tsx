@@ -420,6 +420,7 @@ function StationPanel({ index, onGo, onOpen }: { index: number; onGo: (i: number
                     </li>
                   ))}
                 </ul>
+                <a className="mt-4 block underline" href={l("/cv#solutions", "/cv/en#solutions")}>{l("Инженерные решения", "Engineering solutions")} ↗</a>
               </>
             )}
 

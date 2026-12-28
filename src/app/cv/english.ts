@@ -45,12 +45,11 @@ export const enProjects = [
 export const enJobs = [
   {
     "id": "0",
-    "title": "Factum  ·  Frontend / WordPress Developer",
+    "title": "Web Agency  ·  Frontend / WordPress Developer",
     "period": "2026 – Present",
     "points": [
       "Build and maintain corporate websites, online stores and landing pages. Translate Figma designs into responsive layouts and extend existing WordPress themes and plugins.",
-      "Create PHP templates, custom post types and ACF fields so editors can update pages without changing code. Configured Factum Sync to share case studies across regional sites in WordPress Multisite.",
-      "Connect Contact Form 7 and WooCommerce to Bitrix24 through webhooks. Route new inquiries to Telegram and track form events in Google Tag Manager.",
+      "Contributed to development and support across 21+ projects. Built WordPress templates, custom post types and editing tools.",
       "Migrate databases and media libraries between servers and configure multilingual sites in Polylang."
     ]
   },
@@ -67,7 +66,7 @@ export const enJobs = [
   },
   {
     "id": "2",
-    "title": "Vortan  ·  Frontend / Full-Stack Developer",
+    "title": "Fintech  ·  Frontend / Full-Stack Developer",
     "period": "4+ months",
     "points": [
       "Built interfaces for configuring trading strategies, backtesting them against historical data and managing trading bots.",
@@ -76,7 +75,7 @@ export const enJobs = [
   },
   {
     "id": "3",
-    "title": "YourTar  ·  Telegram Bot Developer",
+    "title": "Automation  ·  Telegram Bot Developer",
     "period": "About 6 months",
     "points": [
       "Developed Telegram bots for retail reporting, an online school and membership tracking. Implemented role-based admin commands and notifications in PHP and Python.",
@@ -85,7 +84,7 @@ export const enJobs = [
   },
   {
     "id": "4",
-    "title": "Paraweb  ·  Web Development Intern",
+    "title": "Web Studio  ·  Web Development Intern",
     "period": "1 month",
     "points": [
       "Implemented frontend features and fixed bugs in an existing production application. Worked with Git Flow and participated in code reviews."

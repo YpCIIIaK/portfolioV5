@@ -102,11 +102,11 @@ export const LINES: Line[] = [
 
 export const STATIONS: Record<string, Station> = {
   start: { key: "start", ref: "start", ru: "Старт", en: "Start", side: "bottom" },
-  paraweb: { key: "paraweb", ref: "experience/paraweb.md", ru: "Paraweb", en: "Paraweb", side: "top" },
-  yourtar: { key: "yourtar", ref: "experience/telegram-bots.md", ru: "YourTar", en: "YourTar", side: "bottom" },
-  vortan: { key: "vortan", ref: "experience/vortan.md", ru: "Vortan", en: "Vortan", side: "top" },
+  paraweb: { key: "paraweb", ref: "experience/web-internship.md", ru: "Стажировка", en: "Web Studio", side: "top" },
+  yourtar: { key: "yourtar", ref: "experience/telegram-bots.md", ru: "Боты", en: "Bots", side: "bottom" },
+  vortan: { key: "vortan", ref: "experience/fintech.md", ru: "Fintech", en: "Fintech", side: "top" },
   hrtech: { key: "hrtech", ref: "experience/hr-search-platform.md", ru: "HR-tech", en: "HR-tech", side: "bottom" },
-  factum: { key: "factum", ref: "experience/factum.md", ru: "Factum", en: "Factum", side: "top" },
+  factum: { key: "factum", ref: "experience/agency.md", ru: "Агентство", en: "Web Agency", side: "top" },
   portfolio: { key: "portfolio", ref: "projects/personal-workspace.tsx", ru: "Portfolio IDE", en: "Portfolio IDE", side: "bottom" },
   cyberpath: { key: "cyberpath", ref: "projects/cyberpath.html", ru: "CyberPath", en: "CyberPath", side: "top" },
   inbox: { key: "inbox", ref: "projects/property-inbox.tsx", ru: "Property Inbox", en: "Property Inbox", side: "top" },
